@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="BookManagerApp.Views.AuthorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BookManagerApp.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox Background="#D0DAE1" BorderThickness="0">
+            
+        </ListBox>
+
+        <DataGrid x:Name="myDataGrid" 
+          Grid.Column="1"
+          AutoGenerateColumns="False"
+          IsReadOnly="False"
+          CanUserAddRows="False"
+          CanUserDeleteRows="False"
+          CanUserReorderColumns="False"
+          CanUserResizeRows="False"
+          CanUserResizeColumns="False"
+          CanUserSortColumns="True"
+          SelectionMode="Single"
+          SelectionUnit="CellOrRowHeader"
+          RowHeaderWidth="20"
+          HorizontalScrollBarVisibility="Auto"
+          AlternationCount="2"
+          RowBackground="#D0DAE1"
+          AlternatingRowBackground="#9BB5CA"
+          GridLinesVisibility="None"
+          >
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ISBN" Width="*" />
+                <DataGridTextColumn Header="Title" Width="2*" />
+                <DataGridTextColumn Header="Length" Width="*" />
+                <DataGridCheckBoxColumn/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+
+
+    </Grid>
+</UserControl>
