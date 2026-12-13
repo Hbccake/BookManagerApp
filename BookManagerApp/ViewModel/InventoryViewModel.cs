@@ -1,5 +1,6 @@
 ﻿namespace BookManagerApp.ViewModel;
 
-partial class InventoryViewModel : ViewModelBase
+public partial class InventoryViewModel : ViewModelBase
 {
+
 }

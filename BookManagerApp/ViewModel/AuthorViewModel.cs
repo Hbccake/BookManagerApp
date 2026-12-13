@@ -1,5 +1,19 @@
-﻿namespace BookManagerApp.ViewModel;
+﻿using BookManagerApp.Services;
 
-partial class AuthorViewModel : ViewModelBase
+namespace BookManagerApp.ViewModel;
+
+public partial class AuthorViewModel : ViewModelBase
 {
+
+
+    public AuthorViewModel(IDialogService dialogService) : base(dialogService)
+    {
+
+    }
+    public AuthorViewModel()
+    {
+
+    }
+
+
 }

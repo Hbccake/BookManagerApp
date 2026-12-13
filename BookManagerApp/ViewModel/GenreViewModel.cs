@@ -1,5 +1,15 @@
-﻿namespace BookManagerApp.ViewModel;
+﻿using BookManagerApp.Services;
 
-partial class GenreViewModel : ViewModelBase
+namespace BookManagerApp.ViewModel;
+
+public partial class GenreViewModel : ViewModelBase
 {
+    public GenreViewModel(IDialogService dialogService) : base(dialogService)
+    {
+    }
+
+    public GenreViewModel()
+    {
+
+    }
 }

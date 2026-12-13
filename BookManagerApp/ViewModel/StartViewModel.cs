@@ -1,5 +1,5 @@
 ﻿namespace BookManagerApp.ViewModel;
 
-partial class StartViewModel : ViewModelBase
+public partial class StartViewModel : ViewModelBase
 {
 }

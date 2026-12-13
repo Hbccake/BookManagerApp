@@ -5,21 +5,47 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookManagerApp"
         xmlns:views="clr-namespace:BookManagerApp.Views"
+        xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
+        xmlns:services="clr-namespace:BookManagerApp.Services"
         xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-       
+        
+        Title="MainWindow" Height="800" Width="1000" MinHeight="800" MinWidth="1000">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:AuthorViewModel}">
+            <views:AuthorView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BookViewModel}">
+            <views:BookView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GenreViewModel}">
+            <views:GenreView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
+            <views:InventoryView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StartViewModel}">
+            <views:StartView/>
+        </DataTemplate>
+    </Window.Resources>
+    
     <Grid ShowGridLines="False">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        
         <views:MenuView Grid.Row="0" Background="#9BB5CA"/>
+      
+            
        
         <!--<views:InventoryView/>-->
-        <views:AuthorView Grid.Row="1"/>
+        <!--<views:AuthorView Grid.Row="1"/>-->
         <!--<views:BookView/>-->
+      
         
+        <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}" />
     </Grid>
 </Window>

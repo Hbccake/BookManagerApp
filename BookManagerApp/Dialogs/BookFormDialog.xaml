@@ -4,9 +4,65 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookManagerApp.Dialogs"
+        xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
         mc:Ignorable="d"
-        Title="BookFormDialog" Height="450" Width="800">
-    <Grid>
+        Title="Book" Height="480" Width="200">
+    <StackPanel Margin="5">
+
+        <Label Content="ISBN:" FontWeight="Bold"/>
+        <TextBox x:Name="ISBNBox" />
+        <Label Content="Title:" FontWeight="Bold"/>
+        <TextBox x:Name="titleBox" />
+        <StackPanel Orientation="Horizontal">
+            <Label Content="Author:" FontWeight="Bold"/>
+            <Button Content="{fa:Icon Plus}" Margin="3" Height="15" Width="15" ToolTip="Add new Author"/>
+        </StackPanel>
         
-    </Grid>
+        <ComboBox />
+        
+        <Label Content="Publication Year:" FontWeight="Bold"/>
+        <TextBox x:Name="yearBox" />
+        <Label Content="Language:" FontWeight="Bold"/>
+        <TextBox x:Name="languageBox" />
+        <StackPanel Orientation="Horizontal">
+            <Label Content="Genre:" FontWeight="Bold"/>
+            <Button Content="{fa:Icon Plus}" Margin="3" Height="15" Width="15" ToolTip="Add new Genre"/>
+        </StackPanel>
+
+        <ComboBox />
+
+        <StackPanel Orientation="Horizontal">
+            <Label Content="Publisher:" FontWeight="Bold"/>
+            <Button Content="{fa:Icon Plus}" Margin="3" Height="15" Width="15" ToolTip="Add new Publisher"/>
+        </StackPanel>
+
+        <ComboBox />
+       
+            <Label Content="Purchase Price:" FontWeight="Bold"/>
+         
+        
+        <TextBox x:Name="purchasePriceBox" />
+        <StackPanel Orientation="Horizontal">
+            <Label Content="Suggested SalePrice:" FontWeight="Bold"/>
+            <Button Content="{fa:Icon RotateLeft}" Height="15" Width="15" ToolTip="Reset Suggested Sale price" />
+        </StackPanel>
+        <TextBox x:Name="priceBox" />
+            
+
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+            <Button Content="Cancel" 
+            Margin="10" 
+            IsCancel="True"
+                    Height="20" Width="50"
+                    />
+            <Button Content="Add" 
+            Margin="10" 
+                    Height="20" Width="50"
+            Click="Button_Click" 
+             />
+        </StackPanel>
+
+    </StackPanel>
 </Window>
