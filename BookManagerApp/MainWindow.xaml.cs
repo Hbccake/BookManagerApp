@@ -1,4 +1,5 @@
-﻿using BookManagerApp.ViewModel;
+﻿using BookManagerApp.Services;
+using BookManagerApp.ViewModel;
 using System.Windows;
 
 namespace BookManagerApp;
@@ -11,7 +12,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = new MainWindowViewModel();
+        DataContext = new MainWindowViewModel(new DialogService());
     }
 
 

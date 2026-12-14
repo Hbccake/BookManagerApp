@@ -8,8 +8,6 @@ public partial class BookViewModel : ViewModelBase
     {
     }
 
-    public BookViewModel()
-    {
 
-    }
+
 }

@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using BookManagerApp.Services;
+using System.Windows;
 
 namespace BookManagerApp.Dialogs
 {
@@ -7,14 +8,15 @@ namespace BookManagerApp.Dialogs
     /// </summary>
     public partial class AuthorFormDialog : Window
     {
-        public AuthorFormDialog()
+        public AuthorFormDialog(DialogMode mode)
         {
             InitializeComponent();
+            ActionButton.Content = mode == DialogMode.Add ? "Add" : "Save";
             Loaded += (_, _) =>
             {
 
                 firstNameBox.Focus();
-                //textBox.SelectAll();
+
             };
         }
 

@@ -10,10 +10,5 @@ public partial class AuthorViewModel : ViewModelBase
     {
 
     }
-    public AuthorViewModel()
-    {
-
-    }
-
 
 }

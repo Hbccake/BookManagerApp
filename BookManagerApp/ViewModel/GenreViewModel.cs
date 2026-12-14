@@ -8,8 +8,5 @@ public partial class GenreViewModel : ViewModelBase
     {
     }
 
-    public GenreViewModel()
-    {
 
-    }
 }

@@ -7,30 +7,26 @@ namespace BookManagerApp.Services;
 
 public class DialogService : IDialogService
 {
-    public bool? ShowDialog(DialogType type)
+
+
+    public bool? ShowDialog(DialogType type, DialogMode mode, object? viewModel = null)
     {
 
         Window dialog = type switch
         {
-            DialogType.Author => new AuthorFormDialog(),
-            DialogType.Book => new BookFormDialog(),
-            DialogType.Genre => new GenreDialog(),
-            DialogType.Publisher => new PublisherDialog(),
+            DialogType.Author => new AuthorFormDialog(mode),
+            DialogType.Book => new BookFormDialog(mode),
+            DialogType.Genre => new GenreDialog(mode),
+            DialogType.Publisher => new PublisherDialog(mode),
             _ => throw new NotImplementedException()
         };
 
-        dialog.DataContext = this;
+        dialog.DataContext = viewModel;
         dialog.Owner = Application.Current.MainWindow;
         dialog.WindowStartupLocation = WindowStartupLocation.CenterOwner;
         return dialog.ShowDialog();
 
-
-
-
     }
-
-
-
 
 
 }

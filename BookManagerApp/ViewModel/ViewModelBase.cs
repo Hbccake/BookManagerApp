@@ -8,23 +8,25 @@ public partial class ViewModelBase : ObservableObject
 
     private readonly IDialogService _dialogService;
 
-    public ViewModelBase()
-    {
+    public ViewModelBase(IDialogService dialogService) => _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
 
-    }
-
-
-    public ViewModelBase(IDialogService dialogService) => _dialogService = dialogService;
 
 
     [RelayCommand]
-    protected virtual void OpenDialog(DialogType type)
+    private void OpenAddDialog(DialogType type)
     {
-        var result = _dialogService.ShowDialog(type);
-        if (result == true)
-        {
 
-        }
+        _dialogService.ShowDialog(type, DialogMode.Add);
     }
+    [RelayCommand]
+    private async Task OpenEditDialog(DialogType type)
+    {
+
+        _dialogService.ShowDialog(type, DialogMode.Edit);
+    }
+
+
+
+
 }
 

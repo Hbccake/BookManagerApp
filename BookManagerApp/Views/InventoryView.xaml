@@ -80,9 +80,9 @@ BorderThickness="1"
 
 
                 <StackPanel Grid.Column="1" VerticalAlignment="Bottom"  Orientation="Horizontal">
-                    <Button  Content="Add" Margin="5,5,0,5" Width="50" Height="30" FontSize="15"/>
-                    <Button  Content="Remove" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
-                    <Button  Content="Move" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
+                    <Button  Content="Add" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="50" Height="30" FontSize="15"/>
+                    <Button  Content="Remove" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
+                    <Button  Content="Move" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
                 </StackPanel>
             </StackPanel>
         </WrapPanel>

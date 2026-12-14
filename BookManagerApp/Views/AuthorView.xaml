@@ -30,7 +30,7 @@
                   Height="690"
                   BorderBrush="SteelBlue"
                   BorderThickness="1"
- VerticalAlignment="Top"
+                  VerticalAlignment="Top"
          
           AutoGenerateColumns="False"
           IsReadOnly="False"
@@ -59,10 +59,15 @@
         </DataGrid>
 
         <StackPanel Grid.Column="1" VerticalAlignment="Bottom"  Orientation="Horizontal">
-                    <Button  Content="Add" Margin="5,5,0,5" Width="50" Height="30" FontSize="15" Command="{Binding OpenDialogCommand}"
-                             CommandParameter="{x:Static services:DialogType.Author}"/>
-            <Button  Content="Remove" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
-            <Button  Content="Edit" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
+                    <Button  Content="Add" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="50" Height="30" FontSize="15" 
+                             Command="{Binding OpenAddDialogCommand}"
+                             CommandParameter="{x:Static services:DialogType.Author}"
+                             />
+                    <Button  Content="Remove" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
+                    <Button  Content="Edit" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"
+                             Command="{Binding OpenEditDialogCommand}"
+                             CommandParameter="{x:Static services:DialogType.Author}"
+                             />
         </StackPanel>
         </StackPanel>
         </WrapPanel>

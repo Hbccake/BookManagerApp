@@ -6,7 +6,9 @@
         xmlns:local="clr-namespace:BookManagerApp.Dialogs"
         xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
         mc:Ignorable="d"
-        Title="Book" Height="480" Width="200">
+        ResizeMode="NoResize"
+        WindowStyle="ToolWindow"
+        Title="Book" Height="480" Width="200" Background="#D0DAE1" >
     <StackPanel Margin="5">
 
         <Label Content="ISBN:" FontWeight="Bold"/>
@@ -15,10 +17,13 @@
         <TextBox x:Name="titleBox" />
         <StackPanel Orientation="Horizontal">
             <Label Content="Author:" FontWeight="Bold"/>
-            <Button Content="{fa:Icon Plus}" Margin="3" Height="15" Width="15" ToolTip="Add new Author"/>
+            <Button Content="{fa:Icon Plus}" Command="{Binding AddAuthorCommand}" Margin="3" Height="15" Width="15" ToolTip="Add new Author" />
         </StackPanel>
         
-        <ComboBox />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
+        <ComboBox Width="160" />
+            <Button Content="{fa:Icon Plus}" HorizontalAlignment="Right" Margin="10,3" Height="15" Width="15" ToolTip="Add another Author" />
+        </StackPanel>
         
         <Label Content="Publication Year:" FontWeight="Bold"/>
         <TextBox x:Name="yearBox" />
@@ -52,12 +57,12 @@
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 
-            <Button Content="Cancel" 
+            <Button Content="Cancel" Style="{StaticResource RoundedButtonStyle}"
             Margin="10" 
             IsCancel="True"
                     Height="20" Width="50"
                     />
-            <Button Content="Add" 
+            <Button Content="Add" Style="{StaticResource RoundedButtonStyle}"
             Margin="10" 
                     Height="20" Width="50"
             Click="Button_Click" 

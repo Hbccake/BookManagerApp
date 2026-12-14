@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using BookManagerApp.Services;
+using System.Windows;
 
 namespace BookManagerApp.Dialogs
 {
@@ -7,7 +8,7 @@ namespace BookManagerApp.Dialogs
     /// </summary>
     public partial class BookFormDialog : Window
     {
-        public BookFormDialog()
+        public BookFormDialog(DialogMode mode)
         {
             InitializeComponent();
             Loaded += (_, _) =>

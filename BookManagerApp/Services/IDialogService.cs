@@ -2,6 +2,6 @@
 {
     public interface IDialogService
     {
-        bool? ShowDialog(DialogType type);
+        bool? ShowDialog(DialogType type, DialogMode mode, object? viewModel = null);
     }
 }
