@@ -5,10 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookManagerApp.Dialogs"
         xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+        xmlns:services="clr-namespace:BookManagerApp.Services"
         mc:Ignorable="d"
+        SizeToContent="Height"
         ResizeMode="NoResize"
         WindowStyle="ToolWindow"
-        Title="Book" Height="480" Width="200" Background="#D0DAE1" >
+        Title="Book" Height="490" Width="215" Background="#D0DAE1" >
     <StackPanel Margin="5">
 
         <Label Content="ISBN:" FontWeight="Bold"/>
@@ -17,7 +19,9 @@
         <TextBox x:Name="titleBox" />
         <StackPanel Orientation="Horizontal">
             <Label Content="Author:" FontWeight="Bold"/>
-            <Button Content="{fa:Icon Plus}" Command="{Binding AddAuthorCommand}" Margin="3" Height="15" Width="15" ToolTip="Add new Author" />
+            <Button Content="{fa:Icon Plus}" Command="{Binding OpenAddDialogCommand}"
+                    CommandParameter="{x:Static services:DialogType.Author}" 
+                    Margin="3" Height="15" Width="15" ToolTip="Add new Author" />
         </StackPanel>
         
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
@@ -31,14 +35,19 @@
         <TextBox x:Name="languageBox" />
         <StackPanel Orientation="Horizontal">
             <Label Content="Genre:" FontWeight="Bold"/>
-            <Button Content="{fa:Icon Plus}" Margin="3" Height="15" Width="15" ToolTip="Add new Genre"/>
+            <Button Content="{fa:Icon Plus}" 
+                    Command="{Binding OpenAddDialogCommand}"
+                    CommandParameter="{x:Static services:DialogType.Genre}"
+                    Margin="3" Height="15" Width="15" ToolTip="Add new Genre"/>
         </StackPanel>
 
         <ComboBox />
 
         <StackPanel Orientation="Horizontal">
             <Label Content="Publisher:" FontWeight="Bold"/>
-            <Button Content="{fa:Icon Plus}" Margin="3" Height="15" Width="15" ToolTip="Add new Publisher"/>
+            <Button Content="{fa:Icon Plus}" Margin="3" Height="15" Width="15" ToolTip="Add new Publisher"
+                    Command="{Binding OpenAddDialogCommand}"
+                    CommandParameter="{x:Static services:DialogType.Publisher}"/>
         </StackPanel>
 
         <ComboBox />
@@ -58,14 +67,15 @@
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 
             <Button Content="Cancel" Style="{StaticResource RoundedButtonStyle}"
-            Margin="10" 
-            IsCancel="True"
+                    Margin="10" 
+                    IsCancel="True"
                     Height="20" Width="50"
                     />
             <Button Content="Add" Style="{StaticResource RoundedButtonStyle}"
-            Margin="10" 
-                    Height="20" Width="50"
-            Click="Button_Click" 
+                    x:Name="ActionButton"
+                    Margin="10" 
+                    Height="20" Width="50"           
+                    Click="Button_Click" 
              />
         </StackPanel>
 

@@ -5,6 +5,7 @@ public enum DialogType
     Author,
     Book,
     Genre,
-    Publisher
+    Publisher,
+    Inventory,
 }
 

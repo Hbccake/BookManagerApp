@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         ResizeMode="NoResize"
         WindowStyle="ToolWindow"
-      Title="Publisher" Height="120" Width="200" Background="#D0DAE1">
+      Title="Publisher" Height="135" Width="200" Background="#D0DAE1">
 
 
     <StackPanel Margin="5">
@@ -18,14 +18,15 @@
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 
             <Button Content="Cancel" Style="{StaticResource RoundedButtonStyle}"
-          Margin="20" 
-          IsCancel="True"
+                  Margin="20" 
+                  IsCancel="True"
                   Height="20" Width="50"
                   />
             <Button Content="Add" Style="{StaticResource RoundedButtonStyle}"
-          Margin="20" 
-                  Height="20" Width="50"
-          Click="Button_Click" 
+                   x:Name="ActionButton"
+                   Margin="20" 
+                   Height="20" Width="50"
+                   Click="Button_Click" 
            />
         </StackPanel>
 

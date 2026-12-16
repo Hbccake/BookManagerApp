@@ -26,6 +26,7 @@ public partial class MainWindowViewModel : ViewModelBase
             2 => new AuthorViewModel(_dialogService),
             3 => new BookViewModel(_dialogService),
             4 => new GenreViewModel(_dialogService),
+            5 => new AddBookViewModel(_dialogService),
             _ => CurrentViewModel
         };
     }

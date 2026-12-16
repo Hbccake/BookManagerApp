@@ -16,7 +16,7 @@ public partial class ViewModelBase : ObservableObject
     private void OpenAddDialog(DialogType type)
     {
 
-        _dialogService.ShowDialog(type, DialogMode.Add);
+        _dialogService.ShowDialog(type, DialogMode.Add, this);
     }
     [RelayCommand]
     private async Task OpenEditDialog(DialogType type)

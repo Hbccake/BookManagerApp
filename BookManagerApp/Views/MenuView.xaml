@@ -47,6 +47,6 @@
     
     <Grid>
 
-        <TabControl  SelectedIndex="{Binding SelectedTabIndex}" VerticalAlignment="Top"                      BorderThickness="0"                     Background="Transparent"                     >            <TabControl.Template>                <ControlTemplate TargetType="TabControl">                    <TabPanel IsItemsHost="True"/>                </ControlTemplate>            </TabControl.Template>            <TabItem Header="Start"/>            <TabItem Header="Inventory"/>            <TabItem Header="Authors"/>            <TabItem Header="Books"/>            <TabItem Header="Genres"/>        </TabControl>
+        <TabControl  SelectedIndex="{Binding SelectedTabIndex}" VerticalAlignment="Top"                      BorderThickness="0"                     Background="Transparent"                     >            <TabControl.Template>                <ControlTemplate TargetType="TabControl">                    <TabPanel IsItemsHost="True"/>                </ControlTemplate>            </TabControl.Template>            <TabItem Header="Start"/>            <TabItem Header="Inventory"/>            <TabItem Header="Authors"/>            <TabItem Header="Books"/>            <TabItem Header="Genres"/>            <TabItem Header="Add Book"/>        </TabControl>
     </Grid>
 </UserControl>

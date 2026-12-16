@@ -11,6 +11,7 @@ namespace BookManagerApp.Dialogs
         public PublisherDialog(DialogMode mode)
         {
             InitializeComponent();
+            ActionButton.Content = mode == DialogMode.Add ? "Add" : "Save";
             Loaded += (_, _) =>
             {
 

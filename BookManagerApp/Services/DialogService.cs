@@ -18,6 +18,7 @@ public class DialogService : IDialogService
             DialogType.Book => new BookFormDialog(mode),
             DialogType.Genre => new GenreDialog(mode),
             DialogType.Publisher => new PublisherDialog(mode),
+            DialogType.Inventory => new InventoryDialog(),
             _ => throw new NotImplementedException()
         };
 
