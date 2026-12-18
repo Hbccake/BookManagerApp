@@ -6,11 +6,11 @@ namespace BookManagerApp.ViewModel;
 public partial class ViewModelBase : ObservableObject
 {
 
-    private readonly IDialogService _dialogService;
+    protected readonly IDialogService _dialogService;
 
     public ViewModelBase(IDialogService dialogService) => _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
 
-
+    public virtual Task OnChangedToTabAsync() => Task.CompletedTask;
 
     [RelayCommand]
     private void OpenAddDialog(DialogType type)

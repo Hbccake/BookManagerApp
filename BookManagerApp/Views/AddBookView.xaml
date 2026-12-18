@@ -5,7 +5,9 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BookManagerApp.Views"
               xmlns:services="clr-namespace:BookManagerApp.Services"
+             xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
              xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+             
              mc:Ignorable="d" 
              d:DesignHeight="800" d:DesignWidth="1000" Background="#D0DAE1">
     <Grid>
@@ -28,8 +30,14 @@
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
-                <ComboBox x:Name="AuthorComboBox" Width="200"  />
-                <Button Content="{fa:Icon Plus}" HorizontalAlignment="Right" Margin="10,3" Height="15" Width="15" ToolTip="Add another Author" />
+                <ComboBox x:Name="AuthorComboBox" Width="200" ItemsSource="{Binding AvailableAuthors}"
+                          SelectedItem="{Binding SelectedAuthor}"
+                          />
+                <Button Content="{fa:Icon Plus}" 
+                        HorizontalAlignment="Right" 
+                        Margin="10,3" Height="15" 
+                        Width="15" ToolTip="Add another Author" 
+                        Command="{Binding AddAuthorRowCommand}"/>
             </StackPanel>
             
             
@@ -81,13 +89,14 @@
                 Margin="10" 
                 IsCancel="True"
                 Height="20" Width="50"
+                Command="{Binding ReturnCommand}"
                 />
-                <Button Content="Add" Style="{StaticResource RoundedButtonStyle}"
-                x:Name="ActionButton"
+                <Button Content="{Binding ButtonActionText}" Style="{StaticResource RoundedButtonStyle}"
+                
                 Margin="10" 
                 Height="20" Width="50"           
                 
-         />
+                />
             </StackPanel>
 
         </StackPanel>

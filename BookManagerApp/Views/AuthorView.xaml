@@ -5,28 +5,47 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BookManagerApp.Views"
              xmlns:services="clr-namespace:BookManagerApp.Services"
+             xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
+             d:DataContext="{d:DesignInstance Type= vm:AuthorViewModel,IsDesignTimeCreatable=True}"
              mc:Ignorable="d" 
-             d:DesignHeight="800" d:DesignWidth="1000">
+             d:DesignHeight="800" d:DesignWidth="1000" Background="#D0DAE1">
     <Grid >
         <Grid.ColumnDefinitions >
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
-        <StackPanel Orientation="Vertical" VerticalAlignment="Stretch" Background="#D0DAE1" >
+        <StackPanel Orientation="Vertical" VerticalAlignment="Stretch"  >
             <StackPanel VerticalAlignment="Top">
 
                 <Label Content="Search Author" FontWeight="Bold" Margin="10,0"/>
                 <TextBox Margin="10,0,10,5" Height="20"/>
             </StackPanel>
         <StackPanel Grid.Column="0" VerticalAlignment="Stretch">
-            <ListBox Background="#D0DAE1" BorderThickness="0"  >
-            
-        </ListBox>
+            <ListBox  BorderThickness="0" 
+                      Height="640"
+                    ItemsSource="{Binding Authors}" 
+                      SelectedItem="{Binding SelectedAuthor, Mode=TwoWay}"
+                      ScrollViewer.CanContentScroll="True"
+                      ScrollViewer.VerticalScrollBarVisibility="Visible"
+                      >
+                    <ListBox.ItemTemplate>
+                        <DataTemplate >
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding DisplayName}" />
+                                <TextBlock Text=" (" />
+                                <TextBlock Text="{Binding NumberOfTitles}" />
+                                <TextBlock Text=" books)" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+
+                </ListBox>
         </StackPanel>
         </StackPanel>
-        <WrapPanel Grid.Column="1" Background="#D0DAE1">
+        <WrapPanel Grid.Column="1" >
         <StackPanel  Grid.Column="1" Orientation="Vertical" VerticalAlignment="Stretch">
         <DataGrid x:Name="AuthorGrid" 
+                  ItemsSource="{Binding Books}"
                   Height="690"
                   BorderBrush="SteelBlue"
                   BorderThickness="1"
@@ -51,9 +70,9 @@
           >
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ISBN" Width="*" />
-                <DataGridTextColumn Header="Title" Width="*" />
-               
+                <DataGridTextColumn Header="ISBN" Width="auto" Binding="{Binding Isbn}"/>
+                <DataGridTextColumn Header="Title" Width="auto" Binding="{Binding Title}" />
+                <DataGridTextColumn Header="Genre" Width="*" Binding="{Binding Genre}"/>
                 <DataGridCheckBoxColumn/>
             </DataGrid.Columns>
         </DataGrid>
