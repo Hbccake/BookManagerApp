@@ -7,9 +7,27 @@
              xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
              
              xmlns:services="clr-namespace:BookManagerApp.Services"
+              d:DataContext="{d:DesignInstance Type= vm:BookViewModel,IsDesignTimeCreatable=True}"
              mc:Ignorable="d" 
              
              d:DesignHeight="800" d:DesignWidth="1000" Background="#D0DAE1">
+
+    <UserControl.Resources>
+        <Style TargetType="{x:Type Label}">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#192734"/>
+        </Style>
+        <Style x:Key="TextBlockStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="15"/>
+           
+            <Setter Property="Foreground" Value="#192734"/>
+        </Style>
+    </UserControl.Resources>
+
+
+
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -22,30 +40,50 @@
                 <TextBox Margin="10,0,10,5" Height="20"/>
             </StackPanel>
             <StackPanel Grid.Column="0" VerticalAlignment="Stretch">
-                <ListBox Background="#D0DAE1" BorderThickness="0"  >
-
+                <ListBox  BorderThickness="0"
+                           Height="640"
+                         ItemsSource="{Binding Books}" 
+                         SelectedItem="{Binding SelectedBook}"
+                        ScrollViewer.CanContentScroll="True"
+                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                         >
+                    <ListBox.ItemTemplate>
+                        <DataTemplate >
+                            <TextBlock Text="{Binding Title}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
                 </ListBox>
             </StackPanel>
         </StackPanel>
 
-        <WrapPanel Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center">
-            <StackPanel  Grid.Column="1" Margin="20" Orientation="Vertical" VerticalAlignment="Stretch">
-                <Label Content="ISBN" BorderBrush="SteelBlue" BorderThickness="1"/>
-                <TextBlock/>
+        <WrapPanel  Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel DataContext="{Binding SelectedBook}" Grid.Column="1" Margin="20" Orientation="Vertical" VerticalAlignment="Stretch">
+                <Label Content="ISBN" />
+                <TextBlock Text="{Binding Isbn}" Style="{StaticResource TextBlockStyle}"/>
                 <Label Content="Author"/>
-                <TextBlock/>
+                <ItemsControl ItemsSource="{Binding Authors}" >
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource TextBlockStyle}">
+                                <Run Text="{Binding FirstName}"/>
+                                
+                                <Run Text="{Binding LastName}"/>
+                            </TextBlock>
+                                   </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
                 <Label Content="PublicationYear"/>
-                <TextBlock/>
+                <TextBlock Text="{Binding PublicationYear}" Style="{StaticResource TextBlockStyle}"/>
                 <Label Content="Language"/>
-                <TextBlock/>
+                <TextBlock Text="{Binding Language}" Style="{StaticResource TextBlockStyle}"/>
                 <Label Content="Publisher"/>
-                <TextBlock/>
+                <TextBlock Text="{Binding Publisher.PublisherName}" Style="{StaticResource TextBlockStyle}"/>
                 <Label Content="Genre"/>
-                <TextBlock/>
+                <TextBlock Text="{Binding Genre.GenreName}" Style="{StaticResource TextBlockStyle}"/>
                 <Label Content="PurchasePrice"/>
-                <TextBlock/>
+                <TextBlock Text="{Binding PurchasePrice}" Style="{StaticResource TextBlockStyle}"/>
                 <Label Content="SalePrice"/>
-                <TextBlock/>
+                <TextBlock Text="{Binding Price}" Style="{StaticResource TextBlockStyle}"/>
                 
                 <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="20" Orientation="Horizontal">
                     <Button  Content="Add" Style="{StaticResource RoundedButtonStyle}" 

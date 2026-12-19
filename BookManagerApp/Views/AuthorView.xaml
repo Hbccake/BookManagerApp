@@ -70,8 +70,8 @@
           >
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ISBN" Width="auto" Binding="{Binding Isbn}"/>
-                <DataGridTextColumn Header="Title" Width="auto" Binding="{Binding Title}" />
+                <DataGridTextColumn Header="ISBN" Width="Auto" Binding="{Binding Isbn}"/>
+                <DataGridTextColumn Header="Title" Width="Auto" Binding="{Binding Title}" />
                 <DataGridTextColumn Header="Genre" Width="*" Binding="{Binding Genre}"/>
                 <DataGridCheckBoxColumn/>
             </DataGrid.Columns>

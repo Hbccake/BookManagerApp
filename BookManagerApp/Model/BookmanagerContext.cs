@@ -128,7 +128,7 @@ public partial class BookmanagerContext : DbContext
             entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.GenreName)
                 .HasMaxLength(50)
-                .HasColumnName("Genre");
+                .HasColumnName("GenreName");
         });
 
         modelBuilder.Entity<InventoryBalance>(entity =>

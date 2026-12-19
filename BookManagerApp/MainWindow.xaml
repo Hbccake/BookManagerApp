@@ -37,6 +37,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         
@@ -50,5 +51,22 @@
       
         
         <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}" />
+        <TextBlock Grid.Row="2" Text="{Binding NavigationError}"
+                   Foreground="Red"  
+                   Margin="8">
+            <TextBlock.Style>
+            <Style TargetType="TextBlock">
+                <Setter Property="Visibility" Value="Visible"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding NavigationError}" Value="{x:Null}">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </TextBlock.Style>
+                   
+            
+        </TextBlock>
+        
     </Grid>
 </Window>
