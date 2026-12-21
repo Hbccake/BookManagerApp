@@ -10,7 +10,31 @@ public partial class ViewModelBase : ObservableObject
 
     public ViewModelBase(IDialogService dialogService) => _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
 
-    public virtual Task OnChangedToTabAsync() => Task.CompletedTask;
+    private Task? _loadTask;
+    private bool _hasLoaded;
+    public virtual Task OnChangedToTabAsync() => EnsureLoadedAsync();
+    public async Task EnsureLoadedAsync()
+    {
+        if (_hasLoaded) return;
+        try
+        {
+            await (_loadTask ??= LoadDataAsync());
+            _hasLoaded = true;
+        }
+        catch
+        {
+            _loadTask = null;
+            throw;
+        }
+    }
+
+    public async Task ReloadAsync()
+    {
+        _hasLoaded = false;
+        _loadTask = null;
+        await EnsureLoadedAsync();
+    }
+    protected virtual Task? LoadDataAsync() => Task.CompletedTask;
 
     [RelayCommand]
     private void OpenAddDialog(DialogType type)

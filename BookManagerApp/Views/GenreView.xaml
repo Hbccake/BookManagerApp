@@ -5,30 +5,40 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BookManagerApp.Views"
              xmlns:services="clr-namespace:BookManagerApp.Services"
+             xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
+              d:DataContext="{d:DesignInstance Type= vm:GenreViewModel,IsDesignTimeCreatable=True}"
              mc:Ignorable="d" 
-             d:DesignHeight="800" d:DesignWidth="1000">
+             d:DesignHeight="800" d:DesignWidth="1000" Background="#D0DAE1">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="2*"/>
-        </Grid.ColumnDefinitions>
-        <StackPanel Orientation="Vertical" VerticalAlignment="Stretch" Background="#D0DAE1" >
-            <StackPanel VerticalAlignment="Top">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-                <Label Content="Genre" FontWeight="Bold" Margin="10,0"/>
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <ComboBox
                 
-            </StackPanel>
-            <StackPanel Grid.Column="0" VerticalAlignment="Stretch">
-                <ListBox Background="#D0DAE1" BorderThickness="0"  >
+         VerticalAlignment="Center"
+         Width="200"
+         Margin="10"
+         ItemsSource="{Binding Genres}"
+                DisplayMemberPath="GenreName"
+         SelectedItem="{Binding SelectedGenre, Mode=TwoWay}"
+         
+         />
+            <TextBlock Text="{Binding BookLoadError}"
+            Foreground="Red"
+            VerticalAlignment="Center"
+            TextWrapping="Wrap" />
 
-                </ListBox>
-            </StackPanel>
         </StackPanel>
-        <WrapPanel Grid.Column="1" Background="#D0DAE1">
+        <WrapPanel Grid.Row="1" >
             <StackPanel  Grid.Column="1" Orientation="Vertical" VerticalAlignment="Stretch">
                 <DataGrid x:Name="GenreGrid" 
     Grid.Column="1"
-                          Height="690"
+                          ItemsSource="{Binding Books}"
+                          Height="620"
+                          Margin="10"
 BorderBrush="SteelBlue"
 BorderThickness="1"
     AutoGenerateColumns="False"
@@ -50,22 +60,37 @@ BorderThickness="1"
     >
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ISBN" Width="*" />
-                <DataGridTextColumn Header="Title" Width="*" />
-                <DataGridTextColumn Header="Author" Width="*" />
-                
-                <DataGridCheckBoxColumn/>
+                <DataGridTextColumn Header="ISBN" Width="*" Binding="{Binding Isbn}"/>
+                <DataGridTextColumn Header="Title" Width="*" Binding="{Binding Title}"/>
+                        <DataGridTemplateColumn Header="Author" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ItemsControl ItemsSource="{Binding Authors}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding FirstName}" />
+                                                    <TextBlock Text=" " />
+                                                    <TextBlock Text="{Binding LastName}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridCheckBoxColumn/>
             </DataGrid.Columns>
         </DataGrid>
 
         <StackPanel Grid.Column="1" VerticalAlignment="Bottom"  Orientation="Horizontal">
                     <Button  Content="Add" Style="{StaticResource RoundedButtonStyle}" 
-                             Margin="5,5,0,5" Width="50" Height="30" FontSize="15"
+                             Margin="5,0,0,5" Width="50" Height="30" FontSize="15"
                              Command="{Binding OpenAddDialogCommand}"
                              CommandParameter="{x:Static services:DialogType.Genre}"/>
-                    <Button  Content="Remove" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
+                    <Button  Content="Remove" Style="{StaticResource RoundedButtonStyle}" Margin="5,0,0,5" Width="70" Height="30" FontSize="15"/>
                     <Button  Content="Edit" Style="{StaticResource RoundedButtonStyle}"
-                             Margin="5,5,0,5" Width="70" Height="30" FontSize="15"
+                             Margin="5,0,0,5" Width="70" Height="30" FontSize="15"
                              Command="{Binding OpenEditDialogCommand}"
                              CommandParameter="{x:Static services:DialogType.Genre}"/>
                 </StackPanel>

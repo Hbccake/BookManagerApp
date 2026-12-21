@@ -6,6 +6,8 @@
              xmlns:local="clr-namespace:BookManagerApp.Views"
              xmlns:services="clr-namespace:BookManagerApp.Services"
              xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+             xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
+  d:DataContext="{d:DesignInstance Type= vm:InventoryViewModel,IsDesignTimeCreatable=True}"
              mc:Ignorable="d"
              Background="#D0DAE1"
              d:DesignHeight="800" d:DesignWidth="1000">
@@ -38,7 +40,10 @@
  
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Shop" FontWeight="Bold" />
-                    <ComboBox Width="160"/>
+                    <ComboBox Width="160" ItemsSource="{Binding Shops}"
+                              DisplayMemberPath="ShopName"
+                              SelectedItem="{Binding SelectedShop}"
+                              />
                 </StackPanel>
                 
             </StackPanel>
@@ -50,6 +55,7 @@
             <StackPanel  Grid.Column="1" Orientation="Vertical" VerticalAlignment="Stretch">
 
                 <DataGrid x:Name="InventoryGrid" 
+                          ItemsSource="{Binding Inventories}"
                 Height="690"
 BorderBrush="SteelBlue"
 BorderThickness="1"
@@ -73,9 +79,9 @@ BorderThickness="1"
   >
                 
             <DataGrid.Columns >
-                <DataGridTextColumn Header="ISBN"  Width="*" />
-                <DataGridTextColumn Header="Title" Width="*" />
-                <DataGridTextColumn Header="Amount" Width="*" />
+                <DataGridTextColumn Header="ISBN"  Width="*" Binding="{Binding Isbn}" />
+                <DataGridTextColumn Header="Title" Width="*" Binding="{Binding }" />
+                <DataGridTextColumn Header="Amount" Width="*" Binding="{Binding Balance}" />
                 <DataGridTextColumn Header="Inventory Value" Width="*" />
                 <DataGridCheckBoxColumn/>
             </DataGrid.Columns>

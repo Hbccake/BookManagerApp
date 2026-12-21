@@ -1,15 +1,18 @@
 ﻿using BookManagerApp.Model;
 using BookManagerApp.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
 namespace BookManagerApp.ViewModel;
 
 public partial class AuthorViewModel : ViewModelBase
 {
-    private Task? _loadTask;
-    private bool _hasLoadedAuthors;
 
-    public ObservableCollection<AuthorDisplay> Authors { get; set; } = new ObservableCollection<AuthorDisplay>();
+    private bool _isLoadingAuthors;
+    [ObservableProperty]
+
+    public partial ObservableCollection<AuthorDisplay> Authors { get; set; } = [];
+
     public ObservableCollection<TitlesByAuthor> Books { get; } = new ObservableCollection<TitlesByAuthor>();
     public AuthorViewModel(IDialogService dialogService) : base(dialogService)
     {
@@ -24,23 +27,8 @@ public partial class AuthorViewModel : ViewModelBase
             if (field == value) return;
             field = value;
             OnPropertyChanged();
-            _ = LoadBooksAsync(value);
-        }
-    }
-    public override Task OnChangedToTabAsync() => EnsureLoadedAsync();
-
-
-    public async Task EnsureLoadedAsync()
-    {
-        if (_hasLoadedAuthors) return;
-        try
-        {
-            await (_loadTask ??= LoadAuthorsAsync());
-        }
-        catch
-        {
-            _loadTask = null;
-            throw;
+            if (!_isLoadingAuthors)
+                _ = LoadBooksAsync(value);
         }
     }
 
@@ -68,7 +56,7 @@ public partial class AuthorViewModel : ViewModelBase
         }
     }
 
-    private async Task LoadAuthorsAsync()
+    protected override async Task LoadDataAsync()
     {
         using var db = new BookmanagerContext();
         var authors = await db.Authors
@@ -83,21 +71,25 @@ public partial class AuthorViewModel : ViewModelBase
                  NumberOfTitles = a.Isbns.Count
              })
              .ToListAsync();
+        var selectedAuthorId = SelectedAuthor?.Id;
+        _isLoadingAuthors = true;
 
-        Authors.Clear();
-        foreach (var author in authors)
-            Authors.Add(author);
+        try
+        {
+            Authors = new ObservableCollection<AuthorDisplay>(authors);
+            if (selectedAuthorId is not null)
+                SelectedAuthor = Authors.FirstOrDefault(author => author.Id == selectedAuthorId);
+        }
+        finally
+        {
+            _isLoadingAuthors = false;
+        }
+        if (SelectedAuthor is not null)
+            await LoadBooksAsync(SelectedAuthor);
 
-
-        _hasLoadedAuthors = true;
     }
 
-    public async Task ReloadAuthorsAsync()
-    {
-        _hasLoadedAuthors = false;
-        _loadTask = null;
-        await EnsureLoadedAsync();
-    }
+
 
 }
 public class AuthorDisplay
