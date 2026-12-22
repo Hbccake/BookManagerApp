@@ -46,7 +46,7 @@ public partial class ViewModelBase : ObservableObject
     private async Task OpenEditDialog(DialogType type)
     {
 
-        _dialogService.ShowDialog(type, DialogMode.Edit);
+        _dialogService.ShowDialog(type, DialogMode.Edit, this);
     }
 
 

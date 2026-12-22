@@ -24,17 +24,20 @@
             <ListBox  BorderThickness="0" 
                       Height="640"
                     ItemsSource="{Binding Authors}" 
-                      SelectedItem="{Binding SelectedAuthor, Mode=TwoWay}"
+                      SelectedItem="{Binding SelectedAuthor}"
                       ScrollViewer.CanContentScroll="True"
                       ScrollViewer.VerticalScrollBarVisibility="Visible"
                       >
                     <ListBox.ItemTemplate>
                         <DataTemplate >
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding DisplayName}" />
-                                <TextBlock Text=" (" />
-                                <TextBlock Text="{Binding NumberOfTitles}" />
-                                <TextBlock Text=" books)" />
+                                <TextBlock>
+                                    <Run Text="{Binding LastName}" />
+                                    <Run Text="," />
+                                    <Run Text="{Binding FirstName}" />
+                                    <Run Text="(" /><Run Text="{Binding Isbns.Count, Mode=OneWay}" /><Run Text=") books" />
+                                </TextBlock>
+                               
                             </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
@@ -57,7 +60,7 @@
           CanUserDeleteRows="False"
           CanUserReorderColumns="False"
           CanUserResizeRows="False"
-          CanUserResizeColumns="False"
+          CanUserResizeColumns="True"
           CanUserSortColumns="True"
           SelectionMode="Single"
           SelectionUnit="CellOrRowHeader"
@@ -70,7 +73,7 @@
           >
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ISBN" Width="Auto" Binding="{Binding Isbn}"/>
+                <DataGridTextColumn Header="ISBN" Width="100" Binding="{Binding Isbn}"/>
                 <DataGridTextColumn Header="Title" Width="Auto" Binding="{Binding Title}" />
                 <DataGridTextColumn Header="Genre" Width="*" Binding="{Binding Genre}"/>
                 <DataGridCheckBoxColumn/>
@@ -82,9 +85,11 @@
                              Command="{Binding OpenAddDialogCommand}"
                              CommandParameter="{x:Static services:DialogType.Author}"
                              />
-                    <Button  Content="Remove" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
+                    <Button  Content="Remove" 
+                             Command="{Binding RemoveAuthorCommand}"
+                             Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
                     <Button  Content="Edit" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"
-                             Command="{Binding OpenEditDialogCommand}"
+                             Command="{Binding OpenEditAuthorDialogCommand}"
                              CommandParameter="{x:Static services:DialogType.Author}"
                              />
         </StackPanel>

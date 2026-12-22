@@ -22,11 +22,12 @@ public partial class InventoryViewModel : ViewModelBase
     public ObservableCollection<InventoryDisplay> Inventories { get; } = new ObservableCollection<InventoryDisplay>();
     [ObservableProperty]
     public partial Shop? SelectedShop { get; set; }
-
-    partial void OnSelectedGenreChanged(Genre? value)
+    [ObservableProperty]
+    public partial decimal TotalInventoryValue { get; set; }
+    partial async void OnSelectedShopChanged(Shop? value)
     {
-        if (!_isLoadingGenres)
-            LoadBooksAsync(value);
+        if (!_isLoadingShop)
+            await LoadInventoryAsync(value);
     }
 
 
@@ -55,38 +56,43 @@ public partial class InventoryViewModel : ViewModelBase
 
     }
 
-    private async Task LoadInventoryAsync(Shop selectedShop)
+    private async Task LoadInventoryAsync(Shop? selectedShop)
     {
         if (selectedShop is null)
         {
             Inventories.Clear();
+            TotalInventoryValue = 0;
             return;
         }
         using var db = new BookmanagerContext();
         var inventory = await db.InventoryBalances
             .AsNoTracking()
             .Where(ib => ib.ShopId == selectedShop.Id)
-            .OrderBy(ib => ib.Balance)
+            .OrderByDescending(ib => ib.Balance)
             .Select(ib => new InventoryDisplay
             {
                 ShopId = ib.ShopId,
                 Isbn = ib.Isbn,
                 Title = ib.IsbnNavigation.Title,
-                Balance = ib.Isbn.Count(),
-                InventoryValue = ib.Balance * ib.IsbnNavigation.PurchasePrice
-            })
+                Balance = ib.Balance,
+                InventoryValue = ib.Balance * ib.IsbnNavigation.PurchasePrice,
 
+            })
             .ToListAsync();
+
+        if (SelectedShop.Id != selectedShop.Id) return;
 
         Inventories.Clear();
         foreach (var item in inventory)
-        {
+
             Inventories.Add(item);
 
-        }
+
+        TotalInventoryValue = inventory.Sum(item => item.InventoryValue);
     }
 
 }
+
 public class InventoryDisplay
 {
     public int ShopId { get; set; }

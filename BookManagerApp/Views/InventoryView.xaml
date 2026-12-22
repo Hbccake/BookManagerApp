@@ -5,12 +5,15 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BookManagerApp.Views"
              xmlns:services="clr-namespace:BookManagerApp.Services"
-             xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
-             xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
-  d:DataContext="{d:DesignInstance Type= vm:InventoryViewModel,IsDesignTimeCreatable=True}"
+                        xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+                        xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
+                        xmlns:model="clr-namespace:BookManagerApp.Model"
+             d:DataContext="{d:DesignInstance Type= vm:InventoryViewModel,IsDesignTimeCreatable=False}"
              mc:Ignorable="d"
              Background="#D0DAE1"
              d:DesignHeight="800" d:DesignWidth="1000">
+
+    
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -18,33 +21,28 @@
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
 
-        <!--<TreeView x:Name="myTreeView" >
-    <TreeView.Resources>
-        <HierarchicalDataTemplate >
+        <ListBox ItemsSource="{Binding Shops}"
+         SelectedItem="{Binding SelectedShop, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock Text="{Binding ShopName}" FontWeight="Bold" />
+                        <Expander Header="Address">
+                            <TextBlock>
+                        <Run Text="{Binding Street}" />
+                        <Run Text=", " />
+                        <Run Text="{Binding City}" />
+                            </TextBlock>
+                        </Expander>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
 
-          
-        </HierarchicalDataTemplate>
-        <HierarchicalDataTemplate DataType="" >
-            <TextBlock Text=""/>
-        </HierarchicalDataTemplate>
-        -->
-        <!--<HierarchicalDataTemplate DataType="{x:Type model:Track}" >
-    <TextBlock Text="{Binding Name}"/>
-</HierarchicalDataTemplate>-->
-        <!--
-    </TreeView.Resources>
-
-</TreeView>-->
         <StackPanel Orientation="Vertical" VerticalAlignment="Stretch"  >
             <StackPanel VerticalAlignment="Top" Margin="10">
  
-                <StackPanel Orientation="Horizontal">
-                    <Label Content="Shop" FontWeight="Bold" />
-                    <ComboBox Width="160" ItemsSource="{Binding Shops}"
-                              DisplayMemberPath="ShopName"
-                              SelectedItem="{Binding SelectedShop}"
-                              />
-                </StackPanel>
+           
                 
             </StackPanel>
             <StackPanel Grid.Column="0" VerticalAlignment="Stretch">
@@ -52,7 +50,9 @@
             </StackPanel>
         </StackPanel>
         <WrapPanel Grid.Column="2" Background="#D0DAE1">
-            <StackPanel  Grid.Column="1" Orientation="Vertical" VerticalAlignment="Stretch">
+            <StackPanel  Grid.Column="1" Orientation="Vertical" VerticalAlignment="Stretch"
+                         
+                         >
 
                 <DataGrid x:Name="InventoryGrid" 
                           ItemsSource="{Binding Inventories}"
@@ -80,9 +80,9 @@ BorderThickness="1"
                 
             <DataGrid.Columns >
                 <DataGridTextColumn Header="ISBN"  Width="*" Binding="{Binding Isbn}" />
-                <DataGridTextColumn Header="Title" Width="*" Binding="{Binding }" />
+                <DataGridTextColumn Header="Title" Width="*" Binding="{Binding Title}" />
                 <DataGridTextColumn Header="Amount" Width="*" Binding="{Binding Balance}" />
-                <DataGridTextColumn Header="Inventory Value" Width="*" />
+                <DataGridTextColumn Header="Inventory Value" Width="*" Binding="{Binding InventoryValue}"/>
                 <DataGridCheckBoxColumn/>
             </DataGrid.Columns>
         </DataGrid>
@@ -97,7 +97,7 @@ BorderThickness="1"
                    
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="10">
                         <TextBlock Text="Total Inventory Value: " FontWeight="Bold"/>
-                        <TextBlock Text="sum"/>
+                        <TextBlock Text="{Binding TotalInventoryValue}"/>
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

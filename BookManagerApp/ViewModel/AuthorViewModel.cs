@@ -1,8 +1,10 @@
 ﻿using BookManagerApp.Model;
 using BookManagerApp.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
+using System.Windows;
 namespace BookManagerApp.ViewModel;
 
 public partial class AuthorViewModel : ViewModelBase
@@ -11,15 +13,19 @@ public partial class AuthorViewModel : ViewModelBase
     private bool _isLoadingAuthors;
     [ObservableProperty]
 
-    public partial ObservableCollection<AuthorDisplay> Authors { get; set; } = [];
+    public partial ObservableCollection<Author> Authors { get; set; } = [];
 
     public ObservableCollection<TitlesByAuthor> Books { get; } = new ObservableCollection<TitlesByAuthor>();
+    [ObservableProperty]
+    private string firstName = string.Empty;
+    [ObservableProperty]
+    private string lastName = string.Empty;
     public AuthorViewModel(IDialogService dialogService) : base(dialogService)
     {
 
     }
 
-    public AuthorDisplay? SelectedAuthor
+    public Author? SelectedAuthor
     {
         get { return field; }
         set
@@ -33,7 +39,7 @@ public partial class AuthorViewModel : ViewModelBase
     }
 
 
-    private async Task LoadBooksAsync(AuthorDisplay author)
+    private async Task LoadBooksAsync(Author author)
     {
         if (author is null)
         {
@@ -61,22 +67,17 @@ public partial class AuthorViewModel : ViewModelBase
         using var db = new BookmanagerContext();
         var authors = await db.Authors
              .AsNoTracking()
-             .Include(b => b.Isbns)
+             .Include(a => a.Isbns)
              .OrderBy(a => a.LastName)
              .ThenBy(a => a.FirstName)
-             .Select(a => new AuthorDisplay()
-             {
-                 Id = a.Id,
-                 DisplayName = a.LastName + ", " + a.FirstName,
-                 NumberOfTitles = a.Isbns.Count
-             })
              .ToListAsync();
+
         var selectedAuthorId = SelectedAuthor?.Id;
         _isLoadingAuthors = true;
 
         try
         {
-            Authors = new ObservableCollection<AuthorDisplay>(authors);
+            Authors = new ObservableCollection<Author>(authors);
             if (selectedAuthorId is not null)
                 SelectedAuthor = Authors.FirstOrDefault(author => author.Id == selectedAuthorId);
         }
@@ -88,14 +89,92 @@ public partial class AuthorViewModel : ViewModelBase
             await LoadBooksAsync(SelectedAuthor);
 
     }
+    public async Task<bool> AddAuthorAsync()
+    {
+        using var db = new BookmanagerContext();
+
+        if (await db.Authors.AnyAsync(author => author.FirstName == FirstName && author.LastName == LastName))
+        {
+            MessageBox.Show("The author already exists in the database.", "Author exists", MessageBoxButton.OK);
+            return false;
+        }
+
+        var newAuthor = new Author { FirstName = FirstName, LastName = LastName };
+
+        db.Authors.Add(newAuthor);
+        await db.SaveChangesAsync();
+        Authors.Add(newAuthor);
+        return true;
+    }
+
+    public async Task<bool> EditAuthorAsync()
+    {
+        if (SelectedAuthor is null) return false;
+        using var db = new BookmanagerContext();
+
+        var firstName = FirstName.Trim();
+        var lastName = LastName.Trim();
+        var authorExists = await db.Authors
+            .AnyAsync(author =>
+                author.Id != SelectedAuthor.Id &&
+                author.FirstName == firstName &&
+                author.LastName == lastName);
+
+        if (authorExists)
+        {
+            MessageBox.Show("The author already exists in the database.", "Author exists", MessageBoxButton.OK);
+            return false;
+        }
+
+        if (SelectedAuthor.FirstName == firstName && SelectedAuthor.LastName == lastName)
+            return true;
+
+        var authorToUpdate = await db.Authors
+            .Include(author => author.Isbns)
+            .FirstOrDefaultAsync(author => author.Id == SelectedAuthor.Id);
+        if (authorToUpdate is null) return false;
+
+        authorToUpdate.FirstName = firstName;
+        authorToUpdate.LastName = lastName;
+
+        await db.SaveChangesAsync();
+        var index = Authors.IndexOf(SelectedAuthor);
+        if (index >= 0)
+            Authors[index] = authorToUpdate;
+        SelectedAuthor = authorToUpdate;
+        return true;
+    }
+
+    [RelayCommand]
+    private void OpenEditAuthorDialog()
+    {
+        if (SelectedAuthor is null) return;
+
+        FirstName = SelectedAuthor.FirstName;
+        LastName = SelectedAuthor.LastName;
+
+        _dialogService.ShowDialog(DialogType.Author, DialogMode.Edit, this);
+    }
+    [RelayCommand]
+    public async Task RemoveAuthorAsync()
+    {
+
+        var selectedAuthor = SelectedAuthor;
+        if (selectedAuthor is null) return;
+        using var db = new BookmanagerContext();
+
+        var author = await db.Authors.Include(a => a.Isbns)
+            .FirstOrDefaultAsync(a => a.Id == selectedAuthor.Id);
+        if (author is null) return;
 
 
+        author.Isbns.Clear();
+        db.Authors.Remove(author);
+        await db.SaveChangesAsync();
+        Authors.Remove(selectedAuthor);
+        SelectedAuthor = null;
 
-}
-public class AuthorDisplay
-{
-    public int Id { get; set; }
+    }
 
-    public string DisplayName { get; set; } = null!;
-    public int NumberOfTitles { get; set; }
+
 }

@@ -56,7 +56,7 @@
             </StackPanel>
         </StackPanel>
 
-        <WrapPanel  Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <WrapPanel  Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
             <StackPanel DataContext="{Binding SelectedBook}" Grid.Column="1" Margin="20" Orientation="Vertical" VerticalAlignment="Stretch">
                 <Label Content="ISBN" />
                 <TextBlock Text="{Binding Isbn}" Style="{StaticResource TextBlockStyle}"/>
@@ -85,7 +85,8 @@
                 <Label Content="SalePrice"/>
                 <TextBlock Text="{Binding Price}" Style="{StaticResource TextBlockStyle}"/>
                 
-                <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="20" Orientation="Horizontal">
+            </StackPanel>
+                <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="20" Orientation="Horizontal" DataContext="{Binding}">
                     <Button  Content="Add" Style="{StaticResource RoundedButtonStyle}" 
                              Margin="5,5,0,5" Width="50" Height="30" FontSize="15"
                              Command="{Binding OpenAddBookCommand}"
@@ -98,7 +99,6 @@
                              Command="{Binding OpenEditBookCommand}"
                             />
                 </StackPanel>
-            </StackPanel>
         </WrapPanel>
 
     </Grid>

@@ -23,7 +23,7 @@ public partial class BookViewModel : ViewModelBase
     [RelayCommand]
     private void OpenEditBook() => OpenBookForm(DialogMode.Edit);
 
-    private void OpenBookForm(DialogMode mode)
+    public void OpenBookForm(DialogMode mode)
     {
         var bookForm = new AddBookViewModel(_dialogService, () => _windowChange(this), mode);
         _windowChange(bookForm);

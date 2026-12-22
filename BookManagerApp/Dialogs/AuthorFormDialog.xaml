@@ -13,9 +13,9 @@ WindowStyle="ToolWindow"
         <StackPanel Margin="5">
 
             <Label Content="Firstname:" FontWeight="Bold"/>
-            <TextBox x:Name="firstNameBox" />
+            <TextBox x:Name="firstNameBox" Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" />
         <Label Content="Lastname:" FontWeight="Bold"/>
-        <TextBox x:Name="lastNameBox" />
+        <TextBox Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 
             <Button Content="Cancel" Style="{StaticResource RoundedButtonStyle}" 
