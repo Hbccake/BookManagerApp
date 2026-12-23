@@ -7,7 +7,7 @@
               xmlns:services="clr-namespace:BookManagerApp.Services"
              xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
              xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
-             
+    d:DataContext="{d:DesignInstance Type= vm:AddBookViewModel,IsDesignTimeCreatable=True}"
              mc:Ignorable="d" 
              d:DesignHeight="800" d:DesignWidth="1000" Background="#D0DAE1">
     <Grid>
@@ -17,10 +17,10 @@
                 
             
             <Label Content="ISBN:" FontWeight="Bold"/>
-            <TextBox x:Name="ISBNBox" Width="200" />
+                <TextBox x:Name="ISBNBox" Width="200" Text="{Binding FormBook.Isbn,Mode=TwoWay}"/>
             <Label Content="Title:" FontWeight="Bold"/>
             </StackPanel>
-            <TextBox x:Name="titleBox"  Width="300"  />
+            <TextBox x:Name="titleBox"  Width="300" Text="{Binding FormBook.Title,Mode=TwoWay}" />
             
             <StackPanel Orientation="Horizontal">
                 <Label Content="Author:" FontWeight="Bold"/>
@@ -30,22 +30,43 @@
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
-                <ComboBox x:Name="AuthorComboBox" Width="200" ItemsSource="{Binding AvailableAuthors}"
-                          SelectedItem="{Binding SelectedAuthor}"
-                          />
+                <ItemsControl ItemsSource="{Binding AuthorRows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+
+                            <ComboBox x:Name="AuthorComboBox" Width="200" 
+                                      Margin="3"
+                                      ItemsSource="{Binding DataContext.AvailableAuthors,RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                                SelectedItem="{Binding SelectedAuthor,Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock>
+                                            
+                                <Run Text="{Binding LastName}"/>
+                                <Run Text=","/>
+                                <Run Text="{Binding FirstName}"/>
+                                        </TextBlock> 
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                              
+                            </ComboBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
                 <Button Content="{fa:Icon Plus}" 
                         HorizontalAlignment="Right" 
                         Margin="10,3" Height="15" 
                         Width="15" ToolTip="Add another Author" 
+                        
                         Command="{Binding AddAuthorRowCommand}"/>
             </StackPanel>
             
             
             <StackPanel HorizontalAlignment="Left">
                 <Label Content="Publication Year:" FontWeight="Bold"/>
-            <TextBox x:Name="yearBox"  Width="200" />
+                <TextBox x:Name="yearBox"  Width="200" Text="{Binding FormBook.PublicationYear,Mode=TwoWay}"/>
             <Label Content="Language:" FontWeight="Bold"/>
-            <TextBox x:Name="languageBox"  Width="200"  />
+                <TextBox x:Name="languageBox"  Width="200" Text="{Binding FormBook.Language,Mode=TwoWay}" />
             </StackPanel>
             
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
@@ -56,8 +77,13 @@
                 Margin="3" Height="15" Width="15" ToolTip="Add new Genre"/>
             </StackPanel>
             <StackPanel HorizontalAlignment="Left">
-                
-            <ComboBox x:Name="GenreComboBox" Width="200"  />
+
+                <ComboBox x:Name="GenreComboBox" Width="200"  VerticalAlignment="Center"
+                          
+                 ItemsSource="{Binding Genres}"
+                 DisplayMemberPath="GenreName"
+                 SelectedItem="{Binding SelectedGenre, Mode=TwoWay}"
+                          />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal">
@@ -68,18 +94,21 @@
             </StackPanel>
             <StackPanel HorizontalAlignment="Left">
                 
-            <ComboBox x:Name="PublisherComboBox" Width="200" />
+            <ComboBox x:Name="PublisherComboBox" Width="200" 
+                      ItemsSource="{Binding Publishers}" 
+                      DisplayMemberPath="PublisherName"
+                      SelectedItem="{Binding SelectedPublisher}"/>
             </StackPanel>
 
             <Label Content="Purchase Price:" FontWeight="Bold"/>
 
             <StackPanel HorizontalAlignment="Left">
-                <TextBox x:Name="purchasePriceBox"  Width="200"  />
+                <TextBox x:Name="purchasePriceBox"  Width="200" Text="{Binding FormBook.PurchasePrice,Mode=TwoWay}" />
             <StackPanel Orientation="Horizontal">
                 <Label Content="Suggested SalePrice:" FontWeight="Bold"/>
                 <Button Content="{fa:Icon RotateLeft}" Height="15" Width="15" ToolTip="Reset Suggested Sale price" />
             </StackPanel>
-            <TextBox x:Name="priceBox"  Width="200"  />
+            <TextBox x:Name="priceBox"  Width="200" Text="{Binding FormBook.Price,Mode=TwoWay}" />
             </StackPanel>
 
 

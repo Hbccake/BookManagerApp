@@ -92,9 +92,15 @@
                              Command="{Binding OpenAddBookCommand}"
                              
                              />
-                    <Button  Content="Remove" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
+                    <Button  Content="Remove" 
+                             Style="{StaticResource RoundedButtonStyle}"
+                             Margin="5,5,0,5" Width="70" Height="30" FontSize="15"
+                             Command="{Binding RemoveBookCommand}"
+                             
+                             />
                     
-                    <Button  Content="Edit" Style="{StaticResource RoundedButtonStyle}" 
+                    <Button  Content="Edit" 
+                             Style="{StaticResource RoundedButtonStyle}"
                              Margin="5,5,0,5" Width="70" Height="30" FontSize="15"
                              Command="{Binding OpenEditBookCommand}"
                             />
