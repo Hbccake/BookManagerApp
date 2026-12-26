@@ -17,7 +17,7 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="170"/>
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
 
@@ -56,6 +56,7 @@
 
                 <DataGrid x:Name="InventoryGrid" 
                           ItemsSource="{Binding Inventories}"
+                          SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
                 Height="690"
 BorderBrush="SteelBlue"
 BorderThickness="1"
@@ -66,11 +67,11 @@ BorderThickness="1"
   CanUserDeleteRows="False"
   CanUserReorderColumns="False"
   CanUserResizeRows="False"
-  CanUserResizeColumns="False"
+  CanUserResizeColumns="True"
   CanUserSortColumns="True"
   SelectionMode="Single"
   SelectionUnit="CellOrRowHeader"
-  RowHeaderWidth="20"
+  RowHeaderWidth="15"
   HorizontalScrollBarVisibility="Auto"
   AlternationCount="2"
   RowBackground="#D0DAE1"
@@ -79,11 +80,22 @@ BorderThickness="1"
   >
                 
             <DataGrid.Columns >
-                <DataGridTextColumn Header="ISBN"  Width="*" Binding="{Binding Isbn}" />
+                        <DataGridTextColumn Header="ISBN"  Width="*" Binding="{Binding Isbn}" />
                 <DataGridTextColumn Header="Title" Width="*" Binding="{Binding Title}" />
                 <DataGridTextColumn Header="Amount" Width="*" Binding="{Binding Balance}" />
                 <DataGridTextColumn Header="Inventory Value" Width="*" Binding="{Binding InventoryValue}"/>
-                <DataGridCheckBoxColumn/>
+                        <DataGridTemplateColumn Header="Select" Width="Auto">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding IsSelected, 
+                                          RelativeSource={RelativeSource AncestorType=DataGridRow}, 
+                                          Mode=TwoWay}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                
             </DataGrid.Columns>
         </DataGrid>
         
@@ -110,18 +122,35 @@ BorderThickness="1"
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 
                 <Label Content="Quantity:"/>
-                <TextBox Text="0" Margin="5,5,5,0" Width="25"/>
+                <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" Margin="5,5,5,0" Width="50"/>
             </StackPanel>
 
 
 
-            <Button Content="{fa:Icon ArrowLeft}" Margin="5,5,5,0" Width="70" ToolTip="Add Book" Style="{StaticResource RoundedButtonStyle}"/>
+            <Button Content="{fa:Icon ArrowLeft}" Margin="5,5,5,0" Width="70" 
+                    ToolTip="Add Book" 
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Command="{Binding AddToInventoryCommand}"
+                    />
 
-            <Button Content="Remove" Margin="5,5,5,0" Width="70" Style="{StaticResource RoundedButtonStyle}"/>
+            <Button Content="Remove" Margin="5,5,5,0" Width="70"
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Command="{Binding RemoveFromInventoryCommand}"/>
 
-            <Label Content="Move From:" HorizontalAlignment="Center"/>
-            <ComboBox Width="160" Margin="5,5,5,0"/>
-            <Button Content="Move" Margin="5,5,5,0" Width="70" Style="{StaticResource RoundedButtonStyle}"/>
+            <Label Content="Move To:" HorizontalAlignment="Center"/>
+            <ComboBox Width="160" Margin="5,5,5,0"
+                      ItemsSource="{Binding DestinationShops}"
+                      SelectedItem="{Binding DestinationShop, Mode=TwoWay}"
+                      DisplayMemberPath="ShopName" />
+            <Button Content="Move" 
+                    Margin="5,5,5,0" 
+                    Width="70" 
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Command="{Binding MoveBookCommand}"/>
+      
+            <TextBlock Text="{Binding StatusMessage}" Margin="5" TextWrapping="Wrap"/>
+           
+                
         </StackPanel>
     </Grid>
 </UserControl>

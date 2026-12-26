@@ -116,16 +116,15 @@ public partial class AddBookViewModel : ViewModelBase
     [RelayCommand]
     private void AddAuthorRow()
     {
-        AuthorRows.Add(new AuthorRowViewModel());
+        if (AuthorRows.Count <= 9)
+            AuthorRows.Add(new AuthorRowViewModel());
         //AvailableAuthors.Remove()
     }
     [RelayCommand]
-    private void RemoveAuthorRow(AuthorRowViewModel item)
+    private void RemoveAuthorRow()
     {
         if (AuthorRows.Count > 1)
-        {
-            AuthorRows.Remove(item);
-        }
+            AuthorRows.RemoveAt(AuthorRows.Count - 1);
     }
 
     private void ProposedSalePrice(decimal purchasePrice)

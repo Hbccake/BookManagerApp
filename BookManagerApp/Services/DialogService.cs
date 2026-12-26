@@ -15,7 +15,6 @@ public class DialogService : IDialogService
         Window dialog = type switch
         {
             DialogType.Author => new AuthorFormDialog(mode),
-            DialogType.Book => new BookFormDialog(mode),
             DialogType.Genre => new GenreDialog(mode),
             DialogType.Publisher => new PublisherDialog(mode),
             DialogType.Inventory => new InventoryDialog(),
