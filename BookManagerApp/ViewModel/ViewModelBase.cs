@@ -34,6 +34,7 @@ public partial class ViewModelBase : ObservableObject
         _loadTask = null;
         await EnsureLoadedAsync();
     }
+
     protected virtual Task? LoadDataAsync() => Task.CompletedTask;
 
     [RelayCommand]

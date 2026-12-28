@@ -102,11 +102,7 @@ BorderThickness="1"
 
 
                 <StackPanel Grid.Column="1" VerticalAlignment="Bottom"  Orientation="Horizontal">
-                    <Button  Content="Handle Inventory" Style="{StaticResource RoundedButtonStyle}"
-                             Command="{Binding OpenEditDialogCommand}"
-                             CommandParameter="{x:Static services:DialogType.Inventory}"
-                             Margin="5,5,0,5" Width="120" Height="30" FontSize="15"/>
-                   
+                  
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="10">
                         <TextBlock Text="Total Inventory Value: " FontWeight="Bold"/>
                         <TextBlock Text="{Binding TotalInventoryValue}"/>

@@ -1,4 +1,5 @@
 ﻿using BookManagerApp.Services;
+using BookManagerApp.ViewModel;
 using System.Windows;
 
 namespace BookManagerApp.Dialogs
@@ -11,7 +12,7 @@ namespace BookManagerApp.Dialogs
         public PublisherDialog(DialogMode mode)
         {
             InitializeComponent();
-            ActionButton.Content = mode == DialogMode.Add ? "Add" : "Save";
+            ActionButton.Content = "Add";
             Loaded += (_, _) =>
             {
 
@@ -20,9 +21,13 @@ namespace BookManagerApp.Dialogs
             };
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private async void Button_Click(object sender, RoutedEventArgs e)
         {
-            DialogResult = true;
+            if (DataContext is not AddBookViewModel viewModel)
+                return;
+
+            if (await viewModel.AddPublisherAsync(NameBox.Text))
+                DialogResult = true;
         }
     }
 }

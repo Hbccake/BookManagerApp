@@ -17,7 +17,9 @@
 
         <StackPanel Grid.Row="0" Orientation="Horizontal">
             <ComboBox
-                
+                 IsEditable="True"
+ IsReadOnly="True"
+ Text="Choose a genre"
          VerticalAlignment="Center"
          Width="200"
          Margin="10"
@@ -80,11 +82,11 @@ BorderThickness="1"
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridCheckBoxColumn/>
+                        
             </DataGrid.Columns>
         </DataGrid>
 
-        <StackPanel Grid.Column="1" VerticalAlignment="Bottom"  Orientation="Horizontal">
+        <!--<StackPanel Grid.Column="1" VerticalAlignment="Bottom"  Orientation="Horizontal">
                     <Button  Content="Add" Style="{StaticResource RoundedButtonStyle}" 
                              Margin="5,0,0,5" Width="50" Height="30" FontSize="15"
                              Command="{Binding OpenAddDialogCommand}"
@@ -94,7 +96,7 @@ BorderThickness="1"
                              Margin="5,0,0,5" Width="70" Height="30" FontSize="15"
                              Command="{Binding OpenEditDialogCommand}"
                              CommandParameter="{x:Static services:DialogType.Genre}"/>
-                </StackPanel>
+                </StackPanel>-->
         </StackPanel>
         </WrapPanel>
 

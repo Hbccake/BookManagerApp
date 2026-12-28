@@ -20,6 +20,7 @@ public partial class AuthorViewModel : ViewModelBase
     private string firstName = string.Empty;
     [ObservableProperty]
     private string lastName = string.Empty;
+    public Author? CreatedAuthor { get; private set; }
     public AuthorViewModel(IDialogService dialogService) : base(dialogService)
     {
 
@@ -92,6 +93,11 @@ public partial class AuthorViewModel : ViewModelBase
     public async Task<bool> AddAuthorAsync()
     {
         using var db = new BookmanagerContext();
+        if (string.IsNullOrWhiteSpace(FirstName) || string.IsNullOrWhiteSpace(LastName))
+        {
+            MessageBox.Show("Enter both a first and last name.");
+            return false;
+        }
 
         if (await db.Authors.AnyAsync(author => author.FirstName == FirstName && author.LastName == LastName))
         {
@@ -104,6 +110,7 @@ public partial class AuthorViewModel : ViewModelBase
         db.Authors.Add(newAuthor);
         await db.SaveChangesAsync();
         Authors.Add(newAuthor);
+        CreatedAuthor = newAuthor;
         return true;
     }
 

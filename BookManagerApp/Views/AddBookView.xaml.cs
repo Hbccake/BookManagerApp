@@ -1,5 +1,5 @@
-﻿using BookManagerApp.Services;
-using System.Windows.Controls;
+﻿using System.Windows.Controls;
+
 
 namespace BookManagerApp.Views
 {
@@ -10,7 +10,10 @@ namespace BookManagerApp.Views
     {
         public AddBookView()
         {
+
             InitializeComponent();
         }
+
+
     }
 }

@@ -1,5 +1,6 @@
 ﻿using BookManagerApp.Services;
 using BookManagerApp.ViewModel;
+using Microsoft.EntityFrameworkCore;
 using System.Windows;
 
 namespace BookManagerApp.Dialogs
@@ -25,11 +26,13 @@ namespace BookManagerApp.Dialogs
 
         private async void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (DataContext is not AuthorViewModel viewModel) return;
+            if (DataContext is not AuthorViewModel viewModel)
+                return;
 
-            var saved = _mode == DialogMode.Add ?
-                await viewModel.AddAuthorAsync()
+            var saved = _mode == DialogMode.Add
+                ? await viewModel.AddAuthorAsync()
                 : await viewModel.EditAuthorAsync();
+
             if (saved)
                 DialogResult = true;
         }

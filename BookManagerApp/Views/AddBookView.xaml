@@ -24,19 +24,20 @@
             
             <StackPanel Orientation="Horizontal">
                 <Label Content="Author:" FontWeight="Bold"/>
-                <Button Content="{fa:Icon UserPlus}" Command="{Binding OpenAddDialogCommand}"
-                CommandParameter="{x:Static services:DialogType.Author}" 
-                Margin="3" Height="20" Width="20" ToolTip="Add new Author" />
-                <Button Content="{fa:Icon Plus}" 
+                <Button Content="{fa:Icon Plus}" Command="{Binding AddAuthorCommand}"
+                Margin="3" Height="15" Width="15" ToolTip="Add new Author" />
+                <Button Content="{fa:Icon UserPlus}" 
                HorizontalAlignment="Right" 
-               Margin="5" Height="15" 
-               Width="15" ToolTip="Add another Author"             
+               Margin="5" Height="20" 
+               Width="20" ToolTip="Add another Author"             
                Command="{Binding AddAuthorRowCommand}"/>
-                <Button Content="{fa:Icon Minus}" 
+                <Button Content="{fa:Icon UserMinus}" 
                 HorizontalAlignment="Right" 
-                Margin="3,5" Height="15" 
-                Width="15" ToolTip="Remove AuthorRow" 
-                Command="{Binding RemoveAuthorRowCommand}"/>
+                Margin="3,5" Height="20" 
+                Width="20" ToolTip="Remove AuthorRow" 
+                Command="{Binding DataContext.RemoveAuthorRowCommand}"
+                        CommandParameter="{Binding}"
+                        />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
@@ -48,26 +49,39 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
+                            <Grid Width="200" Margin="3">
+                                <ComboBox ItemsSource="{Binding AvailableAuthors}"
+                                          SelectedItem="{Binding SelectedAuthor, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock>
+                                                <Run Text="{Binding LastName}"/>
+                                                <Run Text=", "/>
+                                                <Run Text="{Binding FirstName}"/>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
 
-                            <ComboBox x:Name="AuthorComboBox" Width="200" 
-                                      Margin="3"
-                                      ItemsSource="{Binding DataContext.AvailableAuthors,RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
-                                SelectedItem="{Binding SelectedAuthor,Mode=TwoWay}">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <TextBlock>
-                                            
-                                <Run Text="{Binding LastName}"/>
-                                <Run Text=","/>
-                                <Run Text="{Binding FirstName}"/>
-                                        </TextBlock> 
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                              
-                            </ComboBox>
+                                <TextBlock Text="Choose an author"
+                                           Margin="6,0,24,0"
+                                           VerticalAlignment="Center"
+                                           IsHitTestVisible="False">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedAuthor}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                    </ItemsControl>
              
             </StackPanel>
             
@@ -89,11 +103,14 @@
             <StackPanel HorizontalAlignment="Left">
 
                 <ComboBox x:Name="GenreComboBox" Width="200"  VerticalAlignment="Center"
-                          
+                          IsEditable="True"
+                          IsReadOnly="True"
+                          Text="Choose a genre"
                  ItemsSource="{Binding Genres}"
                  DisplayMemberPath="GenreName"
                  SelectedItem="{Binding SelectedGenre, Mode=TwoWay}"
                           />
+               
             </StackPanel>
 
             <StackPanel Orientation="Horizontal">
@@ -104,7 +121,10 @@
             </StackPanel>
             <StackPanel HorizontalAlignment="Left">
                 
-            <ComboBox x:Name="PublisherComboBox" Width="200" 
+            <ComboBox x:Name="PublisherComboBox" Width="200"
+                       IsEditable="True"
+                        IsReadOnly="True"
+                        Text="Choose a publisher"
                       ItemsSource="{Binding Publishers}" 
                       DisplayMemberPath="PublisherName"
                       SelectedItem="{Binding SelectedPublisher}"/>
@@ -113,12 +133,14 @@
             <Label Content="Purchase Price:" FontWeight="Bold"/>
 
             <StackPanel HorizontalAlignment="Left">
-                <TextBox x:Name="purchasePriceBox"  Width="200" Text="{Binding FormBook.PurchasePrice,Mode=TwoWay}" />
+                <TextBox x:Name="purchasePriceBox"  Width="200" Text="{Binding PurchasePrice,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             <StackPanel Orientation="Horizontal">
-                <Label Content="Suggested SalePrice:" FontWeight="Bold"/>
-                <Button Content="{fa:Icon RotateLeft}" Height="15" Width="15" ToolTip="Reset Suggested Sale price" />
+                <Label Content="Suggested Sale Price:" FontWeight="Bold"/>
+                <Button Content="{fa:Icon RotateLeft}" Height="15" Width="15" ToolTip="Reset Suggested Sale price" 
+                        Command="{Binding ResetProposedSalePriceCommand}"
+                        />
             </StackPanel>
-            <TextBox x:Name="priceBox"  Width="200" Text="{Binding FormBook.Price,Mode=TwoWay}" />
+            <TextBox x:Name="priceBox"  Width="200" Text="{Binding SalePrice,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>
 
 
@@ -131,7 +153,7 @@
                 Command="{Binding ReturnCommand}"
                 />
                 <Button Content="{Binding ButtonActionText}" Style="{StaticResource RoundedButtonStyle}"
-                
+                Command="{Binding SaveCommand}"
                 Margin="10" 
                 Height="20" Width="50"           
                 

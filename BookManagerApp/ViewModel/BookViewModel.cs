@@ -31,7 +31,26 @@ public partial class BookViewModel : ViewModelBase
     }
     public async Task OpenBookFormAsync(DialogMode mode, Book? book = null)
     {
-        var bookForm = new AddBookViewModel(_dialogService, () => _windowChange(this), mode, book);
+        Func<Book, Task<bool>> saveBook =
+            mode == DialogMode.Add
+            ? AddBookAsync
+            : form => EditBookAsync(book!.Isbn, form);
+
+        var bookForm = new AddBookViewModel(
+            _dialogService,
+            () => _windowChange(this),
+            mode,
+            book,
+            async form =>
+            {
+                var saved = await saveBook(form);
+                if (saved)
+                    await ReloadAsync();
+
+                return saved;
+            });
+
+
         await bookForm.EnsureLoadedAsync();
         _windowChange(bookForm);
     }
@@ -76,18 +95,20 @@ public partial class BookViewModel : ViewModelBase
     {
         using var db = new BookmanagerContext();
 
-        if (await db.Books.AnyAsync(book => book.Isbn == formBook.Isbn))
+        var cleanIsbn = formBook.Isbn.Replace("-", "").Replace(" ", "").Trim();
+
+        if (await db.Books.AnyAsync(b => b.Isbn == cleanIsbn))
         {
-            MessageBox.Show("The book ISBN already exists in the database.", "Duplicate ISBN", MessageBoxButton.OK);
+            MessageBox.Show("A book with this ISBN already exists.", "Duplicate ISBN", MessageBoxButton.OK);
             return false;
         }
 
-        var authorId = formBook.Authors.Select(author => author.Id).Distinct().ToArray();
+        var authorId = formBook.Authors.Select(author => author.Id).Distinct().ToList();
         var authors = await db.Authors.Where(author => authorId.Contains(author.Id)).ToListAsync();
 
         var newBook = new Book
         {
-            Isbn = formBook.Isbn,
+            Isbn = cleanIsbn,
             Title = formBook.Title,
             PublicationYear = formBook.PublicationYear,
             Language = formBook.Language,
