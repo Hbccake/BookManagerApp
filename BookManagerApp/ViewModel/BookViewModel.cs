@@ -12,12 +12,12 @@ public partial class BookViewModel : ViewModelBase
 {
 
     private readonly Action<ViewModelBase> _windowChange;
+    private readonly Action<ViewModelBase> _markOtherTabsInvalid;
 
-
-    public BookViewModel(IDialogService dialogService, Action<ViewModelBase> windowChange) : base(dialogService)
+    public BookViewModel(IDialogService dialogService, Action<ViewModelBase> windowChange, Action<ViewModelBase> markOtherTabsInvalid) : base(dialogService)
     {
         _windowChange = windowChange;
-
+        _markOtherTabsInvalid = markOtherTabsInvalid;
     }
 
     [RelayCommand]
@@ -31,25 +31,30 @@ public partial class BookViewModel : ViewModelBase
     }
     public async Task OpenBookFormAsync(DialogMode mode, Book? book = null)
     {
-        Func<Book, Task<bool>> saveBook =
+        Func<Book, Task<bool>> formOptionBook =
             mode == DialogMode.Add
             ? AddBookAsync
             : form => EditBookAsync(book!.Isbn, form);
+
+
+        Func<Book, Task<bool>> saveBook = async form =>
+             {
+                 var saved = await formOptionBook(form);
+                 if (saved)
+                     await ReloadAsync();
+                 _markOtherTabsInvalid(this);
+                 return saved;
+             };
+
+
 
         var bookForm = new AddBookViewModel(
             _dialogService,
             () => _windowChange(this),
             mode,
             book,
-            async form =>
-            {
-                var saved = await saveBook(form);
-                if (saved)
-                    await ReloadAsync();
-
-                return saved;
-            });
-
+        saveBook,
+            _markOtherTabsInvalid);
 
         await bookForm.EnsureLoadedAsync();
         _windowChange(bookForm);
@@ -100,6 +105,11 @@ public partial class BookViewModel : ViewModelBase
         if (await db.Books.AnyAsync(b => b.Isbn == cleanIsbn))
         {
             MessageBox.Show("A book with this ISBN already exists.", "Duplicate ISBN", MessageBoxButton.OK);
+            return false;
+        }
+        if (cleanIsbn.Length < 10)
+        {
+            MessageBox.Show("ISBN too short, ISBN should be minimum 10 characters.", "ISBN error", MessageBoxButton.OK);
             return false;
         }
 
@@ -177,7 +187,7 @@ public partial class BookViewModel : ViewModelBase
         await db.SaveChangesAsync();
         Books.Remove(selectedBook);
         SelectedBook = null;
-
+        _markOtherTabsInvalid(this);
     }
 
 }

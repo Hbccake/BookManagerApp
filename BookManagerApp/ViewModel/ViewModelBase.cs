@@ -35,6 +35,11 @@ public partial class ViewModelBase : ObservableObject
         await EnsureLoadedAsync();
     }
 
+    public void InvalidateData()
+    {
+        _hasLoaded = false;
+        _loadTask = null;
+    }
     protected virtual Task? LoadDataAsync() => Task.CompletedTask;
 
     [RelayCommand]

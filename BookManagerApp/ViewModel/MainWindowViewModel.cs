@@ -28,8 +28,8 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             0 => new StartViewModel(_dialogService),
             1 => new InventoryViewModel(_dialogService),
-            2 => new AuthorViewModel(_dialogService),
-            3 => new BookViewModel(_dialogService, vm => CurrentViewModel = vm),
+            2 => new AuthorViewModel(_dialogService, MarkOtherTabsInvalid),
+            3 => new BookViewModel(_dialogService, vm => CurrentViewModel = vm, MarkOtherTabsInvalid),
             4 => new GenreViewModel(_dialogService),
 
             _ => CurrentViewModel
@@ -58,6 +58,16 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             NavigationError = e.Message;
         }
+    }
+
+    private void MarkOtherTabsInvalid(ViewModelBase changedViewModel)
+    {
+        foreach (var viewModel in _tabViewModels.Values)
+        {
+            if (viewModel != changedViewModel)
+                viewModel.InvalidateData();
+        }
+
     }
 
 }

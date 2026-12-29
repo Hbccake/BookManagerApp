@@ -9,7 +9,7 @@ namespace BookManagerApp.ViewModel;
 
 public partial class AuthorViewModel : ViewModelBase
 {
-
+    private readonly Action<ViewModelBase> _markOtherTabsInvalid;
     private bool _isLoadingAuthors;
     [ObservableProperty]
 
@@ -21,8 +21,9 @@ public partial class AuthorViewModel : ViewModelBase
     [ObservableProperty]
     private string lastName = string.Empty;
     public Author? CreatedAuthor { get; private set; }
-    public AuthorViewModel(IDialogService dialogService) : base(dialogService)
+    public AuthorViewModel(IDialogService dialogService, Action<ViewModelBase> markOtherTabsInvalid) : base(dialogService)
     {
+        _markOtherTabsInvalid = markOtherTabsInvalid;
 
     }
 
@@ -111,6 +112,7 @@ public partial class AuthorViewModel : ViewModelBase
         await db.SaveChangesAsync();
         Authors.Add(newAuthor);
         CreatedAuthor = newAuthor;
+        _markOtherTabsInvalid(this);
         return true;
     }
 
@@ -149,6 +151,7 @@ public partial class AuthorViewModel : ViewModelBase
         if (index >= 0)
             Authors[index] = authorToUpdate;
         SelectedAuthor = authorToUpdate;
+        _markOtherTabsInvalid(this);
         return true;
     }
 
@@ -180,7 +183,7 @@ public partial class AuthorViewModel : ViewModelBase
         await db.SaveChangesAsync();
         Authors.Remove(selectedAuthor);
         SelectedAuthor = null;
-
+        _markOtherTabsInvalid(this);
     }
 
 

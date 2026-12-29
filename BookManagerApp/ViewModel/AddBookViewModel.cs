@@ -12,7 +12,7 @@ public partial class AddBookViewModel : ViewModelBase
 {
     public DialogMode Mode { get; }
     public string ButtonActionText => Mode == DialogMode.Add ? "Add" : "Save";
-
+    private readonly Action<ViewModelBase> _markOtherTabsInvalid;
     public ObservableCollection<Author> Authors { get; } = new();
     public ObservableCollection<AuthorRowViewModel> AuthorRows { get; } = new();
     public ObservableCollection<Publisher> Publishers { get; } = new();
@@ -35,7 +35,6 @@ public partial class AddBookViewModel : ViewModelBase
             {
                 FormBook.Price = value;
 
-
             }
         }
     }
@@ -54,12 +53,13 @@ public partial class AddBookViewModel : ViewModelBase
         }
     }
     private decimal ProposedSalePrice => Math.Round(PurchasePrice * 1.30m * 1.06m, 2);
-    public AddBookViewModel(IDialogService dialogService, Action onReturn, DialogMode mode, Book? book, Func<Book, Task<bool>> saveBook) : base(dialogService)
+    public AddBookViewModel(IDialogService dialogService, Action onReturn, DialogMode mode, Book? book, Func<Book, Task<bool>> saveBook, Action<ViewModelBase> markOtherTabsInvalid) : base(dialogService)
     {
         _onReturn = onReturn;
         Mode = mode;
         _book = book;
         _saveBook = saveBook;
+        _markOtherTabsInvalid = markOtherTabsInvalid;
         FormBook = book is null ? new Book() : new Book
         {
             Isbn = book.Isbn,
@@ -169,7 +169,7 @@ public partial class AddBookViewModel : ViewModelBase
     [RelayCommand]
     private void AddAuthor()
     {
-        var dialogViewModel = new AuthorViewModel(_dialogService);
+        var dialogViewModel = new AuthorViewModel(_dialogService, _markOtherTabsInvalid);
 
         if (_dialogService.ShowDialog(
                 DialogType.Author, DialogMode.Add, dialogViewModel) != true)
@@ -258,6 +258,7 @@ public partial class AddBookViewModel : ViewModelBase
 
         Genres.Add(genre);
         SelectedGenre = genre;
+        _markOtherTabsInvalid(this);
         return true;
     }
 
@@ -274,19 +275,31 @@ public partial class AddBookViewModel : ViewModelBase
 
         Publishers.Add(publisher);
         SelectedPublisher = publisher;
+        _markOtherTabsInvalid(this);
         return true;
     }
     [RelayCommand]
     private async Task SaveAsync()
     {
-        if (SelectedGenre is null || SelectedPublisher is null)
+        var missingField = new List<string>();
+        if (string.IsNullOrWhiteSpace(FormBook.Isbn)) missingField.Add("ISBN");
+        if (string.IsNullOrWhiteSpace(FormBook.Title)) missingField.Add("Title");
+        if (!AuthorRows.Any(row => row.SelectedAuthor is not null)) missingField.Add("Author");
+
+        if (SelectedGenre is null) missingField.Add("Genre");
+        if (SelectedPublisher is null) missingField.Add("Publisher");
+        if (PurchasePrice <= 0) missingField.Add("Purchase price");
+        if (SalePrice <= 0) missingField.Add("Sale price");
+
+        if (missingField.Count > 0)
         {
-            MessageBox.Show("Select a genre and publisher before saving");
+            MessageBox.Show($"Please fill in: {string.Join(", ", missingField)} before saving.");
+
             return;
         }
 
-        FormBook.GenreId = SelectedGenre.Id;
-        FormBook.PublisherId = SelectedPublisher.Id;
+        FormBook.GenreId = SelectedGenre!.Id;
+        FormBook.PublisherId = SelectedPublisher!.Id;
         FormBook.Price = SalePrice;
         FormBook.Authors = AuthorRows
             .Where(row => row.SelectedAuthor is not null)
@@ -294,8 +307,8 @@ public partial class AddBookViewModel : ViewModelBase
             .ToList();
         if (await _saveBook(FormBook))
             _onReturn();
-        
-        
+
+
     }
 }
 

@@ -10,9 +10,15 @@
                         xmlns:model="clr-namespace:BookManagerApp.Model"
              d:DataContext="{d:DesignInstance Type= vm:InventoryViewModel,IsDesignTimeCreatable=False}"
              mc:Ignorable="d"
-             Background="#D0DAE1"
+             Background="#E8DACA"
              d:DesignHeight="800" d:DesignWidth="1000">
+    <UserControl.Resources>
+        <Style TargetType="{x:Type TextBlock}" x:Key="RightJustifiedTextCell">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="TextAlignment" Value="Right"/>
 
+        </Style>
+    </UserControl.Resources>
     
     <Grid>
         <Grid.ColumnDefinitions>
@@ -49,7 +55,7 @@
               
             </StackPanel>
         </StackPanel>
-        <WrapPanel Grid.Column="2" Background="#D0DAE1">
+        <WrapPanel Grid.Column="2" >
             <StackPanel  Grid.Column="1" Orientation="Vertical" VerticalAlignment="Stretch"
                          
                          >
@@ -58,7 +64,7 @@
                           ItemsSource="{Binding Inventories}"
                           SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
                 Height="690"
-BorderBrush="SteelBlue"
+BorderBrush="#452908"
 BorderThickness="1"
   Grid.Column="1"
   AutoGenerateColumns="False"
@@ -74,16 +80,17 @@ BorderThickness="1"
   RowHeaderWidth="15"
   HorizontalScrollBarVisibility="Auto"
   AlternationCount="2"
-  RowBackground="#D0DAE1"
-  AlternatingRowBackground="#9BB5CA"
+  RowBackground="
+#E8DACA"
+  AlternatingRowBackground="#DDB688"
   GridLinesVisibility="None"
   >
                 
             <DataGrid.Columns >
                         <DataGridTextColumn Header="ISBN"  Width="*" Binding="{Binding Isbn}" />
                 <DataGridTextColumn Header="Title" Width="*" Binding="{Binding Title}" />
-                <DataGridTextColumn Header="Amount" Width="*" Binding="{Binding Balance}" />
-                <DataGridTextColumn Header="Inventory Value" Width="*" Binding="{Binding InventoryValue}"/>
+                        <DataGridTextColumn Header="Quantity" Width="auto" Binding="{Binding Balance}"  ElementStyle="{StaticResource RightJustifiedTextCell}"/>
+                        <DataGridTextColumn Header="Inventory Value" Width="*" Binding="{Binding InventoryValue}" ElementStyle="{StaticResource RightJustifiedTextCell}"/>
                         <DataGridTemplateColumn Header="Select" Width="Auto">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>

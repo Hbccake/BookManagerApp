@@ -40,8 +40,8 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        
-        <views:MenuView Grid.Row="0" Background="#9BB5CA"/>
+
+        <views:MenuView Grid.Row="0" Background="#452908"/>
       
             
        

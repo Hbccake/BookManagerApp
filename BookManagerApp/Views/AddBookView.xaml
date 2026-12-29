@@ -9,7 +9,7 @@
              xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
     d:DataContext="{d:DesignInstance Type= vm:AddBookViewModel,IsDesignTimeCreatable=True}"
              mc:Ignorable="d" 
-             d:DesignHeight="800" d:DesignWidth="1000" Background="#D0DAE1">
+             d:DesignHeight="800" d:DesignWidth="1000" Background="#E8DACA">
     <Grid>
         
         <StackPanel Orientation="Vertical" Margin="20" HorizontalAlignment="Left" >

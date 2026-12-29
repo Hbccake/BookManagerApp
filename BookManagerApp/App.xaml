@@ -11,9 +11,9 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Border
-                        CornerRadius="2"
-                        Background="LightSteelBlue"
-                        BorderBrush="SteelBlue"
+                        CornerRadius="3"
+                        Background="#E8B77D"
+                        BorderBrush="#452908"
                         BorderThickness="1">
                             <ContentPresenter
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"

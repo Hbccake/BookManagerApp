@@ -8,7 +8,7 @@
              xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
               d:DataContext="{d:DesignInstance Type= vm:GenreViewModel,IsDesignTimeCreatable=True}"
              mc:Ignorable="d" 
-             d:DesignHeight="800" d:DesignWidth="1000" Background="#D0DAE1">
+             d:DesignHeight="800" d:DesignWidth="1000" Background="#E8DACA">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
@@ -57,8 +57,8 @@ BorderThickness="1"
     RowHeaderWidth="20"
     HorizontalScrollBarVisibility="Auto"
     AlternationCount="2"
-    RowBackground="#D0DAE1"
-    AlternatingRowBackground="#9BB5CA"
+    RowBackground="#E8DACA"
+    AlternatingRowBackground="#DDB688"
     GridLinesVisibility="None"
     >
 

@@ -91,30 +91,38 @@ public partial class InventoryViewModel : ViewModelBase
             return;
         }
         using var db = new BookmanagerContext();
-        var inventory = await db.InventoryBalances
-            .AsNoTracking()
-            .Where(ib => ib.ShopId == selectedShop.Id)
-            .OrderByDescending(ib => ib.Balance)
-            .Select(ib => new InventoryDisplay
-            {
-                ShopId = ib.ShopId,
-                Isbn = ib.Isbn,
-                Title = ib.IsbnNavigation.Title,
-                Balance = ib.Balance,
-                InventoryValue = ib.Balance * ib.IsbnNavigation.PurchasePrice,
+        try
+        {
 
-            })
-            .ToListAsync();
+            var inventory = await db.InventoryBalances
+                .AsNoTracking()
+                .Where(ib => ib.ShopId == selectedShop.Id)
+                .OrderByDescending(ib => ib.Balance)
+                .Select(ib => new InventoryDisplay
+                {
+                    ShopId = ib.ShopId,
+                    Isbn = ib.Isbn,
+                    Title = ib.IsbnNavigation.Title,
+                    Balance = ib.Balance,
+                    InventoryValue = ib.Balance * ib.IsbnNavigation.PurchasePrice,
 
-        if (SelectedShop.Id != selectedShop.Id) return;
+                })
+                .ToListAsync();
 
-        Inventories.Clear();
-        foreach (var item in inventory)
+            if (SelectedShop.Id != selectedShop.Id) return;
 
-            Inventories.Add(item);
+            Inventories.Clear();
+            foreach (var item in inventory)
+
+                Inventories.Add(item);
 
 
-        TotalInventoryValue = inventory.Sum(item => item.InventoryValue);
+            TotalInventoryValue = inventory.Sum(item => item.InventoryValue);
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show($"Could not load from database: {e.Message}");
+        }
     }
 
     [RelayCommand]
