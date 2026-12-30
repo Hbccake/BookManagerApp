@@ -74,7 +74,7 @@ public partial class BookViewModel : ViewModelBase
 
     protected override async Task LoadDataAsync()
     {
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
 
         var books = await db.Books
              .AsNoTracking()
@@ -92,7 +92,7 @@ public partial class BookViewModel : ViewModelBase
 
     public async Task<bool> AddBookAsync(Book formBook)
     {
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
         try
         {
 
@@ -142,7 +142,7 @@ public partial class BookViewModel : ViewModelBase
 
     public async Task<bool> EditBookAsync(string originalIsbn, Book formBook)
     {
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
 
         try
         {
@@ -188,7 +188,7 @@ public partial class BookViewModel : ViewModelBase
             MessageBoxButton.YesNo);
         if (result != MessageBoxResult.Yes) return;
 
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
         try
         {
 

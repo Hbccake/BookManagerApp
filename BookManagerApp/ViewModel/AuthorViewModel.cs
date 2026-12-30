@@ -52,7 +52,7 @@ public partial class AuthorViewModel : ViewModelBase
         List<TitlesByAuthor> books;
         try
         {
-            using var db = new BookManagerContext();
+            await using var db = new BookManagerContext();
 
             books = await db.TitlesByAuthors
                 .AsNoTracking()
@@ -75,7 +75,7 @@ public partial class AuthorViewModel : ViewModelBase
     }
     protected override async Task LoadDataAsync()
     {
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
 
 
         var authors = await db.Authors
@@ -111,7 +111,7 @@ public partial class AuthorViewModel : ViewModelBase
             MessageBox.Show("Enter both a first and last name.");
             return false;
         }
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
 
         try
         {
@@ -141,7 +141,7 @@ public partial class AuthorViewModel : ViewModelBase
     public async Task<bool> EditAuthorAsync()
     {
         if (SelectedAuthor is null) return false;
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
 
         try
         {
@@ -215,7 +215,7 @@ public partial class AuthorViewModel : ViewModelBase
             MessageBoxButton.YesNo);
         if (result != MessageBoxResult.Yes) return;
 
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
         try
         {
             var author = await db.Authors.Include(a => a.Isbns)

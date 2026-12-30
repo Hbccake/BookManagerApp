@@ -66,7 +66,7 @@ public partial class InventoryViewModel : ViewModelBase
 
     protected override async Task LoadDataAsync()
     {
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
         var shops = await db.Shops
              .AsNoTracking()
              .ToListAsync();
@@ -96,7 +96,7 @@ public partial class InventoryViewModel : ViewModelBase
             TotalInventoryValue = 0;
             return;
         }
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
 
         var inventory = await db.Books
             .AsNoTracking()
@@ -151,7 +151,7 @@ public partial class InventoryViewModel : ViewModelBase
             return;
         }
 
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
 
         try
         {
@@ -213,7 +213,7 @@ public partial class InventoryViewModel : ViewModelBase
             return;
         }
 
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
         try
         {
             var balance = await db.InventoryBalances.SingleOrDefaultAsync(book =>
@@ -260,7 +260,7 @@ public partial class InventoryViewModel : ViewModelBase
             StatusMessage = "Quantity must be greater than zero.";
             return;
         }
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
 
         try
         {

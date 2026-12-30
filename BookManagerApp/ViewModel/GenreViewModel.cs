@@ -33,7 +33,7 @@ public partial class GenreViewModel : ViewModelBase
 
     protected override async Task LoadDataAsync()
     {
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
         var genres = await db.Genres
              .AsNoTracking()
              .ToListAsync();
@@ -60,7 +60,7 @@ public partial class GenreViewModel : ViewModelBase
         List<Book> books;
         try
         {
-            using var db = new BookManagerContext();
+            await using var db = new BookManagerContext();
             books = await db.Books
                 .AsNoTracking()
                 .Where(book => book.GenreId == genre.Id)

@@ -78,7 +78,7 @@ public partial class AddBookViewModel : ViewModelBase
 
     protected override async Task LoadDataAsync()
     {
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
         var publishers = await db.Publishers
                 .AsNoTracking()
                 .OrderBy(publisher => publisher.PublisherName)
@@ -243,7 +243,7 @@ public partial class AddBookViewModel : ViewModelBase
 
         var genre = new Genre { GenreName = name.Trim() };
 
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
         try
         {
 
@@ -269,7 +269,7 @@ public partial class AddBookViewModel : ViewModelBase
 
         var publisher = new Publisher { PublisherName = name.Trim() };
 
-        using var db = new BookManagerContext();
+        await using var db = new BookManagerContext();
         try
         {
             db.Publishers.Add(publisher);
