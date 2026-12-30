@@ -34,14 +34,16 @@
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
         <StackPanel Orientation="Vertical" VerticalAlignment="Stretch" >
-            <StackPanel VerticalAlignment="Top">
+            <!--<StackPanel VerticalAlignment="Top">
 
                 <Label Content="Search book title" FontWeight="Bold" Margin="10,0"/>
                 <TextBox Margin="10,0,10,5" Height="20"/>
-            </StackPanel>
+            </StackPanel>-->
             <StackPanel Grid.Column="0" VerticalAlignment="Stretch">
-                <ListBox  BorderThickness="0"
-                           Height="640"
+                <ListBox  BorderBrush="#452908"
+                          Margin="10,10,0,0"
+                           Height="680"
+                          TextSearch.TextPath="Title"
                          ItemsSource="{Binding Books}" 
                          SelectedItem="{Binding SelectedBook}"
                         ScrollViewer.CanContentScroll="True"

@@ -48,25 +48,37 @@ public partial class AuthorViewModel : ViewModelBase
             Books.Clear();
             return;
         }
-        using var db = new BookmanagerContext();
-        var books = await db.TitlesByAuthors
-            .AsNoTracking()
-            .Where(b => b.Id == author.Id)
-            .OrderBy(b => b.Title)
 
-            .ToListAsync();
+        List<TitlesByAuthor> books;
+        try
+        {
+            using var db = new BookManagerContext();
 
+            books = await db.TitlesByAuthors
+                .AsNoTracking()
+                .Where(b => b.Id == author.Id)
+                .OrderBy(b => b.Title)
+                .ToListAsync();
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show($"Could not load books: {e.Message}");
+            return;
+        }
         Books.Clear();
         foreach (var book in books)
         {
             Books.Add(book);
 
         }
+
     }
 
     protected override async Task LoadDataAsync()
     {
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
+
+
         var authors = await db.Authors
              .AsNoTracking()
              .Include(a => a.Isbns)
@@ -90,69 +102,89 @@ public partial class AuthorViewModel : ViewModelBase
         if (SelectedAuthor is not null)
             await LoadBooksAsync(SelectedAuthor);
 
+
+
     }
     public async Task<bool> AddAuthorAsync()
     {
-        using var db = new BookmanagerContext();
         if (string.IsNullOrWhiteSpace(FirstName) || string.IsNullOrWhiteSpace(LastName))
         {
             MessageBox.Show("Enter both a first and last name.");
             return false;
         }
+        using var db = new BookManagerContext();
 
-        if (await db.Authors.AnyAsync(author => author.FirstName == FirstName && author.LastName == LastName))
+        try
         {
-            MessageBox.Show("The author already exists in the database.", "Author exists", MessageBoxButton.OK);
+            if (await db.Authors.AnyAsync(author => author.FirstName == FirstName && author.LastName == LastName))
+            {
+                MessageBox.Show("The author already exists in the database.", "Author exists", MessageBoxButton.OK);
+                return false;
+            }
+
+            var newAuthor = new Author { FirstName = FirstName, LastName = LastName };
+
+
+            db.Authors.Add(newAuthor);
+            await db.SaveChangesAsync();
+            Authors.Add(newAuthor);
+            CreatedAuthor = newAuthor;
+            _markOtherTabsInvalid(this);
+            return true;
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show($"Author could not be added.{e.Message}");
             return false;
         }
-
-        var newAuthor = new Author { FirstName = FirstName, LastName = LastName };
-
-        db.Authors.Add(newAuthor);
-        await db.SaveChangesAsync();
-        Authors.Add(newAuthor);
-        CreatedAuthor = newAuthor;
-        _markOtherTabsInvalid(this);
-        return true;
     }
 
     public async Task<bool> EditAuthorAsync()
     {
         if (SelectedAuthor is null) return false;
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
 
-        var firstName = FirstName.Trim();
-        var lastName = LastName.Trim();
-        var authorExists = await db.Authors
-            .AnyAsync(author =>
-                author.Id != SelectedAuthor.Id &&
-                author.FirstName == firstName &&
-                author.LastName == lastName);
 
-        if (authorExists)
+        try
         {
-            MessageBox.Show("The author already exists in the database.", "Author exists", MessageBoxButton.OK);
+            var firstName = FirstName.Trim();
+            var lastName = LastName.Trim();
+            var authorExists = await db.Authors
+                .AnyAsync(author =>
+                    author.Id != SelectedAuthor.Id &&
+                    author.FirstName == firstName &&
+                    author.LastName == lastName);
+
+            if (authorExists)
+            {
+                MessageBox.Show("The author already exists in the database.", "Author exists", MessageBoxButton.OK);
+                return false;
+            }
+
+            if (SelectedAuthor.FirstName == firstName && SelectedAuthor.LastName == lastName)
+                return true;
+
+            var authorToUpdate = await db.Authors
+                .Include(author => author.Isbns)
+                .FirstOrDefaultAsync(author => author.Id == SelectedAuthor.Id);
+            if (authorToUpdate is null) return false;
+
+            authorToUpdate.FirstName = firstName;
+            authorToUpdate.LastName = lastName;
+
+            await db.SaveChangesAsync();
+            var index = Authors.IndexOf(SelectedAuthor);
+            if (index >= 0)
+                Authors[index] = authorToUpdate;
+            SelectedAuthor = authorToUpdate;
+            _markOtherTabsInvalid(this);
+            return true;
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show(e.Message);
             return false;
         }
-
-        if (SelectedAuthor.FirstName == firstName && SelectedAuthor.LastName == lastName)
-            return true;
-
-        var authorToUpdate = await db.Authors
-            .Include(author => author.Isbns)
-            .FirstOrDefaultAsync(author => author.Id == SelectedAuthor.Id);
-        if (authorToUpdate is null) return false;
-
-        authorToUpdate.FirstName = firstName;
-        authorToUpdate.LastName = lastName;
-
-        await db.SaveChangesAsync();
-        var index = Authors.IndexOf(SelectedAuthor);
-        if (index >= 0)
-            Authors[index] = authorToUpdate;
-        SelectedAuthor = authorToUpdate;
-        _markOtherTabsInvalid(this);
-        return true;
     }
 
     [RelayCommand]
@@ -171,19 +203,27 @@ public partial class AuthorViewModel : ViewModelBase
 
         var selectedAuthor = SelectedAuthor;
         if (selectedAuthor is null) return;
-        using var db = new BookmanagerContext();
-
-        var author = await db.Authors.Include(a => a.Isbns)
-            .FirstOrDefaultAsync(a => a.Id == selectedAuthor.Id);
-        if (author is null) return;
+        using var db = new BookManagerContext();
+        try
+        {
 
 
-        author.Isbns.Clear();
-        db.Authors.Remove(author);
-        await db.SaveChangesAsync();
-        Authors.Remove(selectedAuthor);
-        SelectedAuthor = null;
-        _markOtherTabsInvalid(this);
+            var author = await db.Authors.Include(a => a.Isbns)
+                .FirstOrDefaultAsync(a => a.Id == selectedAuthor.Id);
+            if (author is null) return;
+
+
+            author.Isbns.Clear();
+            db.Authors.Remove(author);
+            await db.SaveChangesAsync();
+            Authors.Remove(selectedAuthor);
+            SelectedAuthor = null;
+            _markOtherTabsInvalid(this);
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show($"Author could not be removed.{e.Message}");
+        }
     }
 
 

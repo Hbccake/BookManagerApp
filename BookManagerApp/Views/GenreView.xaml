@@ -42,7 +42,7 @@
                           ItemsSource="{Binding Books}"
                           Height="620"
                           Margin="10"
-BorderBrush="SteelBlue"
+BorderBrush="#452908"
 BorderThickness="1"
     AutoGenerateColumns="False"
     IsReadOnly="False"

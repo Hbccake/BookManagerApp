@@ -1,6 +1,5 @@
 ﻿using BookManagerApp.Services;
 using BookManagerApp.ViewModel;
-using Microsoft.EntityFrameworkCore;
 using System.Windows;
 
 namespace BookManagerApp.Dialogs

@@ -27,7 +27,12 @@
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
 
-        <ListBox ItemsSource="{Binding Shops}"
+        <StackPanel  VerticalAlignment="Stretch"  >
+        <ListBox 
+            Margin="10,10,0,0"
+            Height="680"
+            BorderBrush="#452908"
+            ItemsSource="{Binding Shops}"
          SelectedItem="{Binding SelectedShop, Mode=TwoWay}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
@@ -45,25 +50,19 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <StackPanel Orientation="Vertical" VerticalAlignment="Stretch"  >
-            <StackPanel VerticalAlignment="Top" Margin="10">
- 
-           
-                
-            </StackPanel>
-            <StackPanel Grid.Column="0" VerticalAlignment="Stretch">
-              
-            </StackPanel>
+            
+            
         </StackPanel>
         <WrapPanel Grid.Column="2" >
             <StackPanel  Grid.Column="1" Orientation="Vertical" VerticalAlignment="Stretch"
                          
                          >
 
-                <DataGrid x:Name="InventoryGrid" 
+                <DataGrid x:Name="InventoryGrid"
+                          Margin="0,10,10,0"
                           ItemsSource="{Binding Inventories}"
                           SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
-                Height="690"
+                Height="680"
 BorderBrush="#452908"
 BorderThickness="1"
   Grid.Column="1"
@@ -90,7 +89,7 @@ BorderThickness="1"
                         <DataGridTextColumn Header="ISBN"  Width="*" Binding="{Binding Isbn}" />
                 <DataGridTextColumn Header="Title" Width="*" Binding="{Binding Title}" />
                         <DataGridTextColumn Header="Quantity" Width="auto" Binding="{Binding Balance}"  ElementStyle="{StaticResource RightJustifiedTextCell}"/>
-                        <DataGridTextColumn Header="Inventory Value" Width="*" Binding="{Binding InventoryValue}" ElementStyle="{StaticResource RightJustifiedTextCell}"/>
+                        <DataGridTextColumn Header="Inventory Value" Width="*" Binding="{Binding InventoryValue,StringFormat={}{0:N2}}" ElementStyle="{StaticResource RightJustifiedTextCell}"/>
                         <DataGridTemplateColumn Header="Select" Width="Auto">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -112,7 +111,7 @@ BorderThickness="1"
                   
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="10">
                         <TextBlock Text="Total Inventory Value: " FontWeight="Bold"/>
-                        <TextBlock Text="{Binding TotalInventoryValue}"/>
+                        <TextBlock Text="{Binding TotalInventoryValue,StringFormat={}{0:N2}}"/>
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

@@ -35,8 +35,8 @@
                 HorizontalAlignment="Right" 
                 Margin="3,5" Height="20" 
                 Width="20" ToolTip="Remove AuthorRow" 
-                Command="{Binding DataContext.RemoveAuthorRowCommand}"
-                        CommandParameter="{Binding}"
+                Command="{Binding RemoveAuthorRowCommand}"
+                        
                         />
             </StackPanel>
 
@@ -63,7 +63,7 @@
                                     </ComboBox.ItemTemplate>
                                 </ComboBox>
 
-                                <TextBlock Text="Choose an author"
+                                <!--<TextBlock Text="Choose an author"
                                            Margin="6,0,24,0"
                                            VerticalAlignment="Center"
                                            IsHitTestVisible="False">
@@ -77,7 +77,7 @@
                                             </Style.Triggers>
                                         </Style>
                                     </TextBlock.Style>
-                                </TextBlock>
+                                </TextBlock>-->
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

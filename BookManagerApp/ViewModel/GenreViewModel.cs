@@ -3,6 +3,7 @@ using BookManagerApp.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
+using System.Windows;
 
 namespace BookManagerApp.ViewModel;
 
@@ -23,8 +24,6 @@ public partial class GenreViewModel : ViewModelBase
     [ObservableProperty]
     public partial Genre? SelectedGenre { get; set; }
 
-    [ObservableProperty]
-    public partial string? BookLoadError { get; set; }
     partial void OnSelectedGenreChanged(Genre? value)
     {
         if (!_isLoadingGenres)
@@ -35,7 +34,7 @@ public partial class GenreViewModel : ViewModelBase
 
     protected override async Task LoadDataAsync()
     {
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
         var genres = await db.Genres
              .AsNoTracking()
              .ToListAsync();
@@ -57,30 +56,32 @@ public partial class GenreViewModel : ViewModelBase
     private async Task LoadBooksAsync(Genre? genre)
     {
         Books.Clear();
-        BookLoadError = null;
         if (genre is null) return;
 
+        List<Book> books;
         try
         {
-            using var db = new BookmanagerContext();
-            var books = await db.Books
-                .AsNoTracking().
-                Where(book => book.GenreId == genre.Id)
+            using var db = new BookManagerContext();
+            books = await db.Books
+                .AsNoTracking()
+                .Where(book => book.GenreId == genre.Id)
                 .Include(book => book.Authors)
                 .OrderBy(book => book.Title)
                 .ToListAsync();
-
-            if (SelectedGenre?.Id != genre.Id) return;
-            foreach (var book in books)
-            {
-                Books.Add(book);
-            }
         }
         catch (Exception e)
         {
-            if (SelectedGenre?.Id == genre.Id)
-                BookLoadError = e.Message;
+            MessageBox.Show($"Could not load books: {e.Message}");
+            return;
         }
+
+
+        if (SelectedGenre?.Id != genre.Id) return;
+        foreach (var book in books)
+        {
+            Books.Add(book);
+        }
+
 
 
 

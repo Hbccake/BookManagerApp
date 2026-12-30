@@ -42,14 +42,6 @@
 
 
         <views:MenuView Grid.Row="0" Background="#452908"/>
-      
-            
-       
-        <!--<views:InventoryView/>-->
-        <!--<views:AuthorView Grid.Row="1"/>-->
-        <!--<views:BookView/>-->
-      
-        
         <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}" />
         <TextBlock Grid.Row="2" Text="{Binding NavigationError}"
                    Foreground="Red"  

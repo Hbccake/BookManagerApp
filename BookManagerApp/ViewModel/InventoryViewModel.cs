@@ -13,6 +13,7 @@ public partial class InventoryViewModel : ViewModelBase
 
     public InventoryViewModel(IDialogService dialogService) : base(dialogService)
     {
+
     }
 
     private bool _isLoadingShop;
@@ -21,7 +22,7 @@ public partial class InventoryViewModel : ViewModelBase
     public partial ObservableCollection<Shop> Shops { get; set; } = [];
     public ObservableCollection<Book> Books { get; } = new ObservableCollection<Book>();
 
-    public ObservableCollection<InventoryDisplay> Inventories { get; } = new ObservableCollection<InventoryDisplay>();
+    public ObservableCollection<InventoryDisplay> Inventories { get; } = new();
     public ObservableCollection<Shop> DestinationShops { get; } = [];
     [ObservableProperty]
     private Shop? _destinationShop;
@@ -39,8 +40,16 @@ public partial class InventoryViewModel : ViewModelBase
 
     partial async void OnSelectedShopChanged(Shop? value)
     {
-        if (!_isLoadingShop)
-            await LoadInventoryAsync(value);
+        try
+        {
+            if (!_isLoadingShop)
+                await LoadInventoryAsync(value);
+        }
+        catch (Exception e)
+        {
+            StatusMessage = $"Could not load inventory:{e.Message}";
+        }
+
         DestinationShops.Clear();
         if (value == null) return;
 
@@ -59,10 +68,9 @@ public partial class InventoryViewModel : ViewModelBase
 
     protected override async Task LoadDataAsync()
     {
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
         var shops = await db.Shops
              .AsNoTracking()
-
              .ToListAsync();
         var selectedShopId = SelectedShop?.Id;
         _isLoadingShop = true;
@@ -90,39 +98,38 @@ public partial class InventoryViewModel : ViewModelBase
             TotalInventoryValue = 0;
             return;
         }
-        using var db = new BookmanagerContext();
-        try
-        {
+        using var db = new BookManagerContext();
 
-            var inventory = await db.InventoryBalances
-                .AsNoTracking()
-                .Where(ib => ib.ShopId == selectedShop.Id)
-                .OrderByDescending(ib => ib.Balance)
-                .Select(ib => new InventoryDisplay
-                {
-                    ShopId = ib.ShopId,
-                    Isbn = ib.Isbn,
-                    Title = ib.IsbnNavigation.Title,
-                    Balance = ib.Balance,
-                    InventoryValue = ib.Balance * ib.IsbnNavigation.PurchasePrice,
+        var inventory = await db.Books
+            .AsNoTracking()
+            .Select(book => new InventoryDisplay
+            {
+                ShopId = selectedShop.Id,
+                Isbn = book.Isbn,
+                Title = book.Title,
+                Balance = book.InventoryBalances
+                    .Where(balance => balance.ShopId == selectedShop.Id)
+                    .Select(balance => balance.Balance)
+                    .FirstOrDefault(),
+                InventoryValue = book.InventoryBalances
+                    .Where(balance => balance.ShopId == selectedShop.Id)
+                    .Select(balance => balance.Balance * book.PurchasePrice)
+                    .FirstOrDefault(),
+            })
+            .OrderByDescending(item => item.Balance)
+            .ThenBy(item => item.Title)
+            .ToListAsync();
 
-                })
-                .ToListAsync();
+        if (SelectedShop.Id != selectedShop.Id) return;
 
-            if (SelectedShop.Id != selectedShop.Id) return;
+        Inventories.Clear();
+        foreach (var item in inventory)
 
-            Inventories.Clear();
-            foreach (var item in inventory)
-
-                Inventories.Add(item);
+            Inventories.Add(item);
 
 
-            TotalInventoryValue = inventory.Sum(item => item.InventoryValue);
-        }
-        catch (Exception e)
-        {
-            MessageBox.Show($"Could not load from database: {e.Message}");
-        }
+        TotalInventoryValue = inventory.Sum(item => item.InventoryValue ?? 0m);
+
     }
 
     [RelayCommand]
@@ -146,7 +153,7 @@ public partial class InventoryViewModel : ViewModelBase
             return;
         }
 
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
 
         try
         {
@@ -208,7 +215,7 @@ public partial class InventoryViewModel : ViewModelBase
             return;
         }
 
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
         try
         {
             var balance = await db.InventoryBalances.SingleOrDefaultAsync(book =>
@@ -255,7 +262,7 @@ public partial class InventoryViewModel : ViewModelBase
             StatusMessage = "Quantity must be greater than zero.";
             return;
         }
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
 
         try
         {
@@ -290,16 +297,3 @@ public partial class InventoryViewModel : ViewModelBase
 
 }
 
-public class InventoryDisplay
-{
-    public int ShopId { get; set; }
-
-    public string Isbn { get; set; } = null!;
-    public string Title { get; set; } = null!;
-
-    public int Balance { get; set; }
-
-
-    public decimal InventoryValue { get; set; }
-
-}

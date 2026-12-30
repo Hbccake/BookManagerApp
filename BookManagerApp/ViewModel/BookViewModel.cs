@@ -31,33 +31,40 @@ public partial class BookViewModel : ViewModelBase
     }
     public async Task OpenBookFormAsync(DialogMode mode, Book? book = null)
     {
-        Func<Book, Task<bool>> formOptionBook =
-            mode == DialogMode.Add
-            ? AddBookAsync
-            : form => EditBookAsync(book!.Isbn, form);
+        try
+        {
+            Func<Book, Task<bool>> formOptionBook =
+                mode == DialogMode.Add
+                ? AddBookAsync
+                : form => EditBookAsync(book!.Isbn, form);
 
 
-        Func<Book, Task<bool>> saveBook = async form =>
-             {
-                 var saved = await formOptionBook(form);
-                 if (saved)
-                     await ReloadAsync();
-                 _markOtherTabsInvalid(this);
-                 return saved;
-             };
+            Func<Book, Task<bool>> saveBook = async form =>
+                 {
+                     var saved = await formOptionBook(form);
+                     if (saved)
+                         await ReloadAsync();
+                     _markOtherTabsInvalid(this);
+                     return saved;
+                 };
 
 
 
-        var bookForm = new AddBookViewModel(
-            _dialogService,
-            () => _windowChange(this),
-            mode,
-            book,
-        saveBook,
-            _markOtherTabsInvalid);
+            var bookForm = new AddBookViewModel(
+                _dialogService,
+                () => _windowChange(this),
+                mode,
+                book,
+            saveBook,
+                _markOtherTabsInvalid);
 
-        await bookForm.EnsureLoadedAsync();
-        _windowChange(bookForm);
+            await bookForm.EnsureLoadedAsync();
+            _windowChange(bookForm);
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show($"{e.Message}");
+        }
     }
 
     public ObservableCollection<Book> Books { get; } = new ObservableCollection<Book>();
@@ -78,7 +85,8 @@ public partial class BookViewModel : ViewModelBase
     //}
     protected override async Task LoadDataAsync()
     {
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
+
         var books = await db.Books
              .AsNoTracking()
              .Include(book => book.Publisher)
@@ -90,7 +98,7 @@ public partial class BookViewModel : ViewModelBase
         Books.Clear();
         foreach (var book in books)
             Books.Add(book);
-        //SelectedBook = books.FirstOrDefault();
+
     }
 
 
@@ -98,74 +106,90 @@ public partial class BookViewModel : ViewModelBase
 
     public async Task<bool> AddBookAsync(Book formBook)
     {
-        using var db = new BookmanagerContext();
-
-        var cleanIsbn = formBook.Isbn.Replace("-", "").Replace(" ", "").Trim();
-
-        if (await db.Books.AnyAsync(b => b.Isbn == cleanIsbn))
+        using var db = new BookManagerContext();
+        try
         {
-            MessageBox.Show("A book with this ISBN already exists.", "Duplicate ISBN", MessageBoxButton.OK);
+
+
+            var cleanIsbn = formBook.Isbn.Replace("-", "").Replace(" ", "").Trim();
+
+            if (await db.Books.AnyAsync(b => b.Isbn == cleanIsbn))
+            {
+                MessageBox.Show("A book with this ISBN already exists.", "Duplicate ISBN", MessageBoxButton.OK);
+                return false;
+            }
+            if (cleanIsbn.Length < 10)
+            {
+                MessageBox.Show("ISBN too short, ISBN should be minimum 10 characters.", "ISBN error", MessageBoxButton.OK);
+                return false;
+            }
+
+            var authorId = formBook.Authors.Select(author => author.Id).Distinct().ToList();
+            var authors = await db.Authors.Where(author => authorId.Contains(author.Id)).ToListAsync();
+
+            var newBook = new Book
+            {
+                Isbn = cleanIsbn,
+                Title = formBook.Title,
+                PublicationYear = formBook.PublicationYear,
+                Language = formBook.Language,
+                GenreId = formBook.GenreId,
+                PublisherId = formBook.PublisherId,
+                PurchasePrice = formBook.PurchasePrice,
+                Price = formBook.Price,
+                Authors = authors
+
+
+            };
+
+            db.Books.Add(newBook);
+            await db.SaveChangesAsync();
+
+            return true;
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show($"Book could not be loaded. {e.Message}");
             return false;
         }
-        if (cleanIsbn.Length < 10)
-        {
-            MessageBox.Show("ISBN too short, ISBN should be minimum 10 characters.", "ISBN error", MessageBoxButton.OK);
-            return false;
-        }
-
-        var authorId = formBook.Authors.Select(author => author.Id).Distinct().ToList();
-        var authors = await db.Authors.Where(author => authorId.Contains(author.Id)).ToListAsync();
-
-        var newBook = new Book
-        {
-            Isbn = cleanIsbn,
-            Title = formBook.Title,
-            PublicationYear = formBook.PublicationYear,
-            Language = formBook.Language,
-            GenreId = formBook.GenreId,
-            PublisherId = formBook.PublisherId,
-            PurchasePrice = formBook.PurchasePrice,
-            Price = formBook.Price,
-            Authors = authors
-
-
-        };
-
-        db.Books.Add(newBook);
-        await db.SaveChangesAsync();
-
-        return true;
     }
 
     public async Task<bool> EditBookAsync(string originalIsbn, Book formBook)
     {
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
+
+        try
+        {
+            var bookToUpdate = await db.Books
+                .Include(book => book.Authors)
+                .FirstOrDefaultAsync(book => book.Isbn == originalIsbn);
+            if (bookToUpdate is null) return false;
 
 
-        var bookToUpdate = await db.Books
-            .Include(book => book.Authors)
-            .FirstOrDefaultAsync(book => book.Isbn == originalIsbn);
-        if (bookToUpdate is null) return false;
+            var authorId = formBook.Authors.Select(author => author.Id).Distinct().ToArray();
+            var authors = await db.Authors
+                .Where(author => authorId
+                .Contains(author.Id))
+                .ToListAsync();
+            bookToUpdate.Isbn = formBook.Isbn;
+            bookToUpdate.Title = formBook.Title;
+            bookToUpdate.PublicationYear = formBook.PublicationYear;
+            bookToUpdate.Language = formBook.Language;
+            bookToUpdate.GenreId = formBook.GenreId;
+            bookToUpdate.PublisherId = formBook.PublisherId;
+            bookToUpdate.PurchasePrice = formBook.PurchasePrice;
+            bookToUpdate.Price = formBook.Price;
+            bookToUpdate.Authors = authors;
 
+            await db.SaveChangesAsync();
 
-        var authorId = formBook.Authors.Select(author => author.Id).Distinct().ToArray();
-        var authors = await db.Authors
-            .Where(author => authorId
-            .Contains(author.Id))
-            .ToListAsync();
-        bookToUpdate.Isbn = formBook.Isbn;
-        bookToUpdate.Title = formBook.Title;
-        bookToUpdate.PublicationYear = formBook.PublicationYear;
-        bookToUpdate.Language = formBook.Language;
-        bookToUpdate.GenreId = formBook.GenreId;
-        bookToUpdate.PublisherId = formBook.PublisherId;
-        bookToUpdate.PurchasePrice = formBook.PurchasePrice;
-        bookToUpdate.Price = formBook.Price;
-        bookToUpdate.Authors = authors;
-
-        await db.SaveChangesAsync();
-
-        return true;
+            return true;
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show(e.Message);
+            return false;
+        }
     }
 
 
@@ -175,19 +199,27 @@ public partial class BookViewModel : ViewModelBase
 
         var selectedBook = SelectedBook;
         if (selectedBook is null) return;
-        using var db = new BookmanagerContext();
-
-        var book = await db.Books.Include(b => b.Authors)
-            .FirstOrDefaultAsync(b => b.Isbn == selectedBook.Isbn);
-        if (book is null) return;
+        using var db = new BookManagerContext();
+        try
+        {
 
 
-        book.Authors.Clear();
-        db.Books.Remove(book);
-        await db.SaveChangesAsync();
-        Books.Remove(selectedBook);
-        SelectedBook = null;
-        _markOtherTabsInvalid(this);
+            var book = await db.Books.Include(b => b.Authors)
+                .FirstOrDefaultAsync(b => b.Isbn == selectedBook.Isbn);
+            if (book is null) return;
+
+
+            book.Authors.Clear();
+            db.Books.Remove(book);
+            await db.SaveChangesAsync();
+            Books.Remove(selectedBook);
+            SelectedBook = null;
+            _markOtherTabsInvalid(this);
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show($"Could not remove book. {e.Message}");
+        }
     }
 
 }

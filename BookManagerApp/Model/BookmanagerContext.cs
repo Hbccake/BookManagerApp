@@ -4,13 +4,13 @@ using Microsoft.Extensions.Configuration;
 
 namespace BookManagerApp.Model;
 
-public partial class BookmanagerContext : DbContext
+public partial class BookManagerContext : DbContext
 {
-    public BookmanagerContext()
+    public BookManagerContext()
     {
     }
 
-    public BookmanagerContext(DbContextOptions<BookmanagerContext> options)
+    public BookManagerContext(DbContextOptions<BookManagerContext> options)
         : base(options)
     {
     }
@@ -25,6 +25,8 @@ public partial class BookmanagerContext : DbContext
 
     public virtual DbSet<InventoryBalance> InventoryBalances { get; set; }
 
+    public virtual DbSet<InventoryDisplay> InventoryDisplays { get; set; }
+
     public virtual DbSet<Publisher> Publishers { get; set; }
 
     public virtual DbSet<Shop> Shops { get; set; }
@@ -34,7 +36,7 @@ public partial class BookmanagerContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
 
-        var config = new ConfigurationBuilder().AddUserSecrets<BookmanagerContext>().Build();
+        var config = new ConfigurationBuilder().AddUserSecrets<BookManagerContext>().Build();
 
         var connectionString = new SqlConnectionStringBuilder()
         {
@@ -47,7 +49,6 @@ public partial class BookmanagerContext : DbContext
         optionsBuilder.UseSqlServer(connectionString);
 
     }
-
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -114,9 +115,15 @@ public partial class BookmanagerContext : DbContext
                 .HasNoKey()
                 .ToView("BookDetails");
 
-            entity.Property(e => e.Authors).HasMaxLength(4000);
+            entity.Property(e => e.Author).HasMaxLength(4000);
             entity.Property(e => e.Genre).HasMaxLength(50);
+            entity.Property(e => e.Isbn)
+                .HasMaxLength(17)
+                .HasColumnName("ISBN");
             entity.Property(e => e.Language).HasMaxLength(30);
+            entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.Publisher).HasMaxLength(50);
+            entity.Property(e => e.PurchasePrice).HasColumnType("decimal(18, 2)");
         });
 
         modelBuilder.Entity<Genre>(entity =>
@@ -126,9 +133,7 @@ public partial class BookmanagerContext : DbContext
             entity.HasIndex(e => e.GenreName, "IX_GenreName").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("ID");
-            entity.Property(e => e.GenreName)
-                .HasMaxLength(50)
-                .HasColumnName("GenreName");
+            entity.Property(e => e.GenreName).HasMaxLength(50);
         });
 
         modelBuilder.Entity<InventoryBalance>(entity =>
@@ -151,6 +156,21 @@ public partial class BookmanagerContext : DbContext
                 .HasForeignKey(d => d.ShopId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_InventoryBalance_ShopID");
+        });
+
+        modelBuilder.Entity<InventoryDisplay>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("InventoryDisplay");
+
+            entity.Property(e => e.InventoryValue)
+                .HasColumnType("decimal(38, 2)")
+                .HasColumnName("Inventory Value");
+            entity.Property(e => e.Isbn)
+                .HasMaxLength(17)
+                .HasColumnName("ISBN");
+            entity.Property(e => e.Title).HasMaxLength(100);
         });
 
         modelBuilder.Entity<Publisher>(entity =>
@@ -182,6 +202,9 @@ public partial class BookmanagerContext : DbContext
                 .ToView("TitlesByAuthor");
 
             entity.Property(e => e.Genre).HasMaxLength(50);
+            entity.Property(e => e.Isbn)
+                .HasMaxLength(17)
+                .HasColumnName("ISBN");
             entity.Property(e => e.Name).HasMaxLength(101);
             entity.Property(e => e.Title).HasMaxLength(100);
         });

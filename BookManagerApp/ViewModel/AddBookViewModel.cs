@@ -53,6 +53,7 @@ public partial class AddBookViewModel : ViewModelBase
         }
     }
     private decimal ProposedSalePrice => Math.Round(PurchasePrice * 1.30m * 1.06m, 2);
+
     public AddBookViewModel(IDialogService dialogService, Action onReturn, DialogMode mode, Book? book, Func<Book, Task<bool>> saveBook, Action<ViewModelBase> markOtherTabsInvalid) : base(dialogService)
     {
         _onReturn = onReturn;
@@ -79,7 +80,7 @@ public partial class AddBookViewModel : ViewModelBase
 
     protected override async Task? LoadDataAsync()
     {
-        using var db = new BookmanagerContext();
+        using var db = new BookManagerContext();
         var publishers = await db.Publishers
                 .AsNoTracking()
                 .OrderBy(publisher => publisher.PublisherName)
@@ -119,7 +120,6 @@ public partial class AddBookViewModel : ViewModelBase
         {
             Authors.Add(author);
         }
-
 
         AuthorRows.Clear();
         if (_book is not null)
@@ -252,14 +252,23 @@ public partial class AddBookViewModel : ViewModelBase
 
         var genre = new Genre { GenreName = name.Trim() };
 
-        using var db = new BookmanagerContext();
-        db.Genres.Add(genre);
-        await db.SaveChangesAsync();
+        using var db = new BookManagerContext();
+        try
+        {
 
-        Genres.Add(genre);
-        SelectedGenre = genre;
-        _markOtherTabsInvalid(this);
-        return true;
+            db.Genres.Add(genre);
+            await db.SaveChangesAsync();
+            Genres.Add(genre);
+            SelectedGenre = genre;
+            _markOtherTabsInvalid(this);
+            return true;
+
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show(e.Message);
+            return false;
+        }
     }
 
     public async Task<bool> AddPublisherAsync(string name)
@@ -269,23 +278,37 @@ public partial class AddBookViewModel : ViewModelBase
 
         var publisher = new Publisher { PublisherName = name.Trim() };
 
-        using var db = new BookmanagerContext();
-        db.Publishers.Add(publisher);
-        await db.SaveChangesAsync();
+        using var db = new BookManagerContext();
+        try
+        {
+            db.Publishers.Add(publisher);
+            await db.SaveChangesAsync();
 
-        Publishers.Add(publisher);
-        SelectedPublisher = publisher;
-        _markOtherTabsInvalid(this);
-        return true;
+            Publishers.Add(publisher);
+            SelectedPublisher = publisher;
+            _markOtherTabsInvalid(this);
+            return true;
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show(e.Message);
+            return false;
+        }
     }
     [RelayCommand]
     private async Task SaveAsync()
     {
+        if (FormBook.PublicationYear is not null &&
+          FormBook.PublicationYear is < 1000 or > 9999)
+        {
+            MessageBox.Show("Publication year must be four digits.");
+            return;
+        }
+
         var missingField = new List<string>();
         if (string.IsNullOrWhiteSpace(FormBook.Isbn)) missingField.Add("ISBN");
         if (string.IsNullOrWhiteSpace(FormBook.Title)) missingField.Add("Title");
         if (!AuthorRows.Any(row => row.SelectedAuthor is not null)) missingField.Add("Author");
-
         if (SelectedGenre is null) missingField.Add("Genre");
         if (SelectedPublisher is null) missingField.Add("Publisher");
         if (PurchasePrice <= 0) missingField.Add("Purchase price");
@@ -297,18 +320,25 @@ public partial class AddBookViewModel : ViewModelBase
 
             return;
         }
-
-        FormBook.GenreId = SelectedGenre!.Id;
-        FormBook.PublisherId = SelectedPublisher!.Id;
-        FormBook.Price = SalePrice;
-        FormBook.Authors = AuthorRows
-            .Where(row => row.SelectedAuthor is not null)
-            .Select(row => row.SelectedAuthor!)
-            .ToList();
-        if (await _saveBook(FormBook))
-            _onReturn();
+        try
+        {
 
 
+            FormBook.GenreId = SelectedGenre!.Id;
+            FormBook.PublisherId = SelectedPublisher!.Id;
+            FormBook.Price = SalePrice;
+            FormBook.Authors = AuthorRows
+                .Where(row => row.SelectedAuthor is not null)
+                .Select(row => row.SelectedAuthor!)
+                .ToList();
+            if (await _saveBook(FormBook))
+                _onReturn();
+
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show($"Could not save book. {e.Message}");
+        }
     }
 }
 

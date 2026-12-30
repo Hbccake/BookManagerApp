@@ -1,4 +1,7 @@
-﻿namespace BookManagerApp.Model;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BookManagerApp.Model;
 
 public partial class Genre
 {
