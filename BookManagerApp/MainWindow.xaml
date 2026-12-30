@@ -9,7 +9,7 @@
         xmlns:services="clr-namespace:BookManagerApp.Services"
         xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
         mc:Ignorable="d"
-        
+        ResizeMode="NoResize"
         Title="MainWindow" Height="800" Width="1000" MinHeight="800" MinWidth="1000">
 
     <Window.Resources>
@@ -47,17 +47,15 @@
                    Foreground="Red"  
                    Margin="8">
             <TextBlock.Style>
-            <Style TargetType="TextBlock">
-                <Setter Property="Visibility" Value="Visible"/>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding NavigationError}" Value="{x:Null}">
-                        <Setter Property="Visibility" Value="Collapsed"/>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </TextBlock.Style>
-                   
-            
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Visible"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding NavigationError}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
         </TextBlock>
         
     </Grid>

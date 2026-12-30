@@ -73,7 +73,6 @@ public partial class AuthorViewModel : ViewModelBase
         }
 
     }
-
     protected override async Task LoadDataAsync()
     {
         using var db = new BookManagerContext();
@@ -144,7 +143,6 @@ public partial class AuthorViewModel : ViewModelBase
         if (SelectedAuthor is null) return false;
         using var db = new BookManagerContext();
 
-
         try
         {
             var firstName = FirstName.Trim();
@@ -188,6 +186,14 @@ public partial class AuthorViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private void OpenAddAuthorDialog()
+    {
+        FirstName = string.Empty;
+        LastName = string.Empty;
+        _dialogService.ShowDialog(DialogType.Author, DialogMode.Add, this);
+    }
+
+    [RelayCommand]
     private void OpenEditAuthorDialog()
     {
         if (SelectedAuthor is null) return;
@@ -200,22 +206,26 @@ public partial class AuthorViewModel : ViewModelBase
     [RelayCommand]
     public async Task RemoveAuthorAsync()
     {
-
         var selectedAuthor = SelectedAuthor;
         if (selectedAuthor is null) return;
+
+        var result = MessageBox.Show(
+            $"Are you sure you want to delete {selectedAuthor.FirstName} {selectedAuthor.LastName}?",
+            "Delete Author",
+            MessageBoxButton.YesNo);
+        if (result != MessageBoxResult.Yes) return;
+
         using var db = new BookManagerContext();
         try
         {
-
-
             var author = await db.Authors.Include(a => a.Isbns)
                 .FirstOrDefaultAsync(a => a.Id == selectedAuthor.Id);
             if (author is null) return;
 
-
             author.Isbns.Clear();
             db.Authors.Remove(author);
             await db.SaveChangesAsync();
+
             Authors.Remove(selectedAuthor);
             SelectedAuthor = null;
             _markOtherTabsInvalid(this);

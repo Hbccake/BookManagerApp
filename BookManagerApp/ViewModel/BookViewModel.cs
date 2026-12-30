@@ -38,24 +38,25 @@ public partial class BookViewModel : ViewModelBase
                 ? AddBookAsync
                 : form => EditBookAsync(book!.Isbn, form);
 
-
             Func<Book, Task<bool>> saveBook = async form =>
                  {
                      var saved = await formOptionBook(form);
                      if (saved)
+                     {
                          await ReloadAsync();
+                         if (mode == DialogMode.Edit)
+                             SelectedBook = Books.FirstOrDefault(loadedBook => loadedBook.Isbn == form.Isbn);
+                     }
                      _markOtherTabsInvalid(this);
                      return saved;
                  };
-
-
 
             var bookForm = new AddBookViewModel(
                 _dialogService,
                 () => _windowChange(this),
                 mode,
                 book,
-            saveBook,
+                saveBook,
                 _markOtherTabsInvalid);
 
             await bookForm.EnsureLoadedAsync();
@@ -71,18 +72,6 @@ public partial class BookViewModel : ViewModelBase
     [ObservableProperty]
     public partial Book? SelectedBook { get; set; }
 
-
-    //public Book? SelectedBook
-    //{
-    //    get { return field; }
-    //    set
-    //    {
-    //        if (field == value) return;
-    //        field = value;
-    //        OnPropertyChanged();
-
-    //    }
-    //}
     protected override async Task LoadDataAsync()
     {
         using var db = new BookManagerContext();
@@ -100,9 +89,6 @@ public partial class BookViewModel : ViewModelBase
             Books.Add(book);
 
     }
-
-
-
 
     public async Task<bool> AddBookAsync(Book formBook)
     {
@@ -166,7 +152,7 @@ public partial class BookViewModel : ViewModelBase
             if (bookToUpdate is null) return false;
 
 
-            var authorId = formBook.Authors.Select(author => author.Id).Distinct().ToArray();
+            var authorId = formBook.Authors.Select(author => author.Id).Distinct().ToList();
             var authors = await db.Authors
                 .Where(author => authorId
                 .Contains(author.Id))
@@ -180,9 +166,7 @@ public partial class BookViewModel : ViewModelBase
             bookToUpdate.PurchasePrice = formBook.PurchasePrice;
             bookToUpdate.Price = formBook.Price;
             bookToUpdate.Authors = authors;
-
             await db.SaveChangesAsync();
-
             return true;
         }
         catch (Exception e)
@@ -196,18 +180,21 @@ public partial class BookViewModel : ViewModelBase
     [RelayCommand]
     public async Task RemoveBookAsync()
     {
-
         var selectedBook = SelectedBook;
         if (selectedBook is null) return;
+        var result = MessageBox.Show(
+            $"Are you sure you want to delete {selectedBook.Title}?",
+            "Delete Author",
+            MessageBoxButton.YesNo);
+        if (result != MessageBoxResult.Yes) return;
+
         using var db = new BookManagerContext();
         try
         {
 
-
             var book = await db.Books.Include(b => b.Authors)
                 .FirstOrDefaultAsync(b => b.Isbn == selectedBook.Isbn);
             if (book is null) return;
-
 
             book.Authors.Clear();
             db.Books.Remove(book);

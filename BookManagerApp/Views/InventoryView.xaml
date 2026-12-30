@@ -5,18 +5,18 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BookManagerApp.Views"
              xmlns:services="clr-namespace:BookManagerApp.Services"
-                        xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
-                        xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
-                        xmlns:model="clr-namespace:BookManagerApp.Model"
+             xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+             xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
+             xmlns:model="clr-namespace:BookManagerApp.Model"
              d:DataContext="{d:DesignInstance Type= vm:InventoryViewModel,IsDesignTimeCreatable=False}"
              mc:Ignorable="d"
              Background="#E8DACA"
              d:DesignHeight="800" d:DesignWidth="1000">
+    
     <UserControl.Resources>
         <Style TargetType="{x:Type TextBlock}" x:Key="RightJustifiedTextCell">
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
             <Setter Property="TextAlignment" Value="Right"/>
-
         </Style>
     </UserControl.Resources>
     
@@ -28,113 +28,99 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel  VerticalAlignment="Stretch"  >
-        <ListBox 
+            <ListBox 
             Margin="10,10,0,0"
             Height="680"
             BorderBrush="#452908"
             ItemsSource="{Binding Shops}"
-         SelectedItem="{Binding SelectedShop, Mode=TwoWay}">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel>
-                        <TextBlock Text="{Binding ShopName}" FontWeight="Bold" />
-                        <Expander Header="Address">
-                            <TextBlock>
+            SelectedItem="{Binding SelectedShop, Mode=TwoWay}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding ShopName}" FontWeight="Bold" />
+                            <Expander Header="Address">
+                                <TextBlock>
                         <Run Text="{Binding Street}" />
                         <Run Text=", " />
                         <Run Text="{Binding City}" />
-                            </TextBlock>
-                        </Expander>
-                    </StackPanel>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-            
-            
+                                </TextBlock>
+                            </Expander>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
         </StackPanel>
-        <WrapPanel Grid.Column="2" >
-            <StackPanel  Grid.Column="1" Orientation="Vertical" VerticalAlignment="Stretch"
-                         
-                         >
 
-                <DataGrid x:Name="InventoryGrid"
+        <StackPanel  Grid.Column="2" 
+                         Orientation="Vertical" 
+                         VerticalAlignment="Stretch"
+                        >
+            <DataGrid x:Name="InventoryGrid"
                           Margin="0,10,10,0"
                           ItemsSource="{Binding Inventories}"
                           SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
-                Height="680"
-BorderBrush="#452908"
-BorderThickness="1"
-  Grid.Column="1"
-  AutoGenerateColumns="False"
-  IsReadOnly="False"
-  CanUserAddRows="False"
-  CanUserDeleteRows="False"
-  CanUserReorderColumns="False"
-  CanUserResizeRows="False"
-  CanUserResizeColumns="True"
-  CanUserSortColumns="True"
-  SelectionMode="Single"
-  SelectionUnit="CellOrRowHeader"
-  RowHeaderWidth="15"
-  HorizontalScrollBarVisibility="Auto"
-  AlternationCount="2"
-  RowBackground="
-#E8DACA"
-  AlternatingRowBackground="#DDB688"
-  GridLinesVisibility="None"
-  >
+                          Height="680"
+                          BorderBrush="#452908"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          CanUserReorderColumns="False"
+                          CanUserResizeRows="False"
+                          CanUserResizeColumns="True"
+                          CanUserSortColumns="True"
+                          SelectionMode="Single"
+                          SelectionUnit="CellOrRowHeader"
+                          RowHeaderWidth="15"
+                          HorizontalScrollBarVisibility="Auto"
+                          AlternationCount="2"
+                          RowBackground="#E8DACA"
+                          AlternatingRowBackground="#DDB688"
+                          GridLinesVisibility="None"
+                            >
                 
             <DataGrid.Columns >
                         <DataGridTextColumn Header="ISBN"  Width="*" Binding="{Binding Isbn}" />
                 <DataGridTextColumn Header="Title" Width="*" Binding="{Binding Title}" />
                         <DataGridTextColumn Header="Quantity" Width="auto" Binding="{Binding Balance}"  ElementStyle="{StaticResource RightJustifiedTextCell}"/>
                         <DataGridTextColumn Header="Inventory Value" Width="*" Binding="{Binding InventoryValue,StringFormat={}{0:N2}}" ElementStyle="{StaticResource RightJustifiedTextCell}"/>
-                        <DataGridTemplateColumn Header="Select" Width="Auto">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <CheckBox IsChecked="{Binding IsSelected, 
+                    <DataGridTemplateColumn Header="Select" Width="Auto">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsSelected, 
                                           RelativeSource={RelativeSource AncestorType=DataGridRow}, 
                                           Mode=TwoWay}"
-                              HorizontalAlignment="Center"
-                              VerticalAlignment="Center" />
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                
-            </DataGrid.Columns>
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
         </DataGrid>
-        
 
 
-                <StackPanel Grid.Column="1" VerticalAlignment="Bottom"  Orientation="Horizontal">
-                  
-                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="10">
+            
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="10">
                         <TextBlock Text="Total Inventory Value: " FontWeight="Bold"/>
-                        <TextBlock Text="{Binding TotalInventoryValue,StringFormat={}{0:N2}}"/>
+                <TextBlock>
+                    <Run Text="{Binding TotalInventoryValue, StringFormat='{}{0:N2}'}"/>
+                    <Run Text="SEK"/>
+                </TextBlock>
                     </StackPanel>
                 </StackPanel>
-            </StackPanel>
-
-
-          
-
-        </WrapPanel>
+   
         <StackPanel Grid.Column="1" VerticalAlignment="Center" >
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-
                 <Label Content="Quantity:"/>
-                <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" Margin="5,5,5,0" Width="50"/>
+                <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" 
+                         Margin="5,5,5,0" 
+                         Width="30"/>
             </StackPanel>
-
-
-
             <Button Content="{fa:Icon ArrowLeft}" Margin="5,5,5,0" Width="70" 
                     ToolTip="Add Book" 
                     Style="{StaticResource RoundedButtonStyle}"
                     Command="{Binding AddToInventoryCommand}"
                     />
-
             <Button Content="Remove" Margin="5,5,5,0" Width="70"
                     Style="{StaticResource RoundedButtonStyle}"
                     Command="{Binding RemoveFromInventoryCommand}"/>
@@ -149,10 +135,13 @@ BorderThickness="1"
                     Width="70" 
                     Style="{StaticResource RoundedButtonStyle}"
                     Command="{Binding MoveBookCommand}"/>
-      
-            <TextBlock Text="{Binding StatusMessage}" Margin="5" TextWrapping="Wrap"/>
-           
-                
+            <TextBlock Text="{Binding StatusMessage}" 
+                       FontWeight="Bold" 
+                       Margin="5" 
+                       TextWrapping="Wrap" 
+                       HorizontalAlignment="Center"   
+                       Foreground="Red" />
+ 
         </StackPanel>
     </Grid>
 </UserControl>

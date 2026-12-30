@@ -4,7 +4,7 @@ namespace BookManagerApp.ViewModel;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    private readonly IDialogService _dialogService;
+
     private readonly Dictionary<int, ViewModelBase> _tabViewModels = new();
 
     [ObservableProperty]
@@ -13,11 +13,11 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private int _selectedTabIndex;
     [ObservableProperty]
-    private string _navigationError;
+    private string? _navigationError;
 
     public MainWindowViewModel(IDialogService dialogService) : base(dialogService)
     {
-        _dialogService = dialogService;
+
         CurrentViewModel = GetTabViewModel(0);
     }
 

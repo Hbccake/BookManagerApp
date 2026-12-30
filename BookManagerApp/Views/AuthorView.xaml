@@ -14,90 +14,87 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
-        <StackPanel Orientation="Vertical" VerticalAlignment="Stretch"  >
-            <!--<StackPanel VerticalAlignment="Top">
-
-                <Label Content="Search Author" FontWeight="Bold" Margin="10,0"/>
-                <TextBox Margin="10,0,10,5" Height="20"/>
-            </StackPanel>-->
+             
         <StackPanel Grid.Column="0" VerticalAlignment="Stretch">
-            <ListBox   
+            <ListBox 
                       BorderBrush="#452908"
                       Height="680"
                       Margin="10,10,5,0"
                       TextSearch.TextPath="LastName"
-                    ItemsSource="{Binding Authors}" 
+                      ItemsSource="{Binding Authors}" 
                       SelectedItem="{Binding SelectedAuthor}"
                       ScrollViewer.CanContentScroll="True"
                       ScrollViewer.VerticalScrollBarVisibility="Visible"
                       >
-                    <ListBox.ItemTemplate>
-                        <DataTemplate >
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock>
+                <ListBox.ItemTemplate>
+                    <DataTemplate >
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock>
                                     <Run Text="{Binding LastName}" />
                                     <Run Text="," />
                                     <Run Text="{Binding FirstName}" />
                                     <Run Text="(" /><Run Text="{Binding Isbns.Count, Mode=OneWay}" /><Run Text=") books" />
-                                </TextBlock>
-                               
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-
-                </ListBox>
-        </StackPanel>
-        </StackPanel>
-        <WrapPanel Grid.Column="1" >
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            
+                <StackPanel Grid.Column="1" VerticalAlignment="Bottom"  Orientation="Horizontal">
+                    <Button Content="Add" 
+                            Style="{StaticResource RoundedButtonStyle}" 
+                            Margin="10,5,0,5" 
+                            Width="50" 
+                            Height="30" 
+                            FontSize="15" 
+                            Command="{Binding OpenAddAuthorDialogCommand}"/>
+                    <Button Content="Remove" 
+                            Style="{StaticResource RoundedButtonStyle}" 
+                            Margin="5,5,0,5" 
+                            Width="70" 
+                            Height="30" 
+                            FontSize="15"
+                            Command="{Binding RemoveAuthorCommand}"/>
+                    <Button Content="Edit" 
+                            Style="{StaticResource RoundedButtonStyle}" 
+                            Margin="5,5,0,5" 
+                            Width="70" 
+                            Height="30" 
+                            FontSize="15"
+                            Command="{Binding OpenEditAuthorDialogCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        
+        
         <StackPanel  Grid.Column="1" Orientation="Vertical" VerticalAlignment="Stretch">
-        <DataGrid x:Name="AuthorGrid" 
+            <DataGrid x:Name="AuthorGrid" 
                   Margin="5,10,0,0"
                   ItemsSource="{Binding Books}"
                   Height="680"
                   BorderBrush="#452908"
                   BorderThickness="1"
                   VerticalAlignment="Top"
-         
-          AutoGenerateColumns="False"
-          IsReadOnly="False"
-          CanUserAddRows="False"
-          CanUserDeleteRows="False"
-          CanUserReorderColumns="False"
-          CanUserResizeRows="False"
-          CanUserResizeColumns="True"
-          CanUserSortColumns="True"
-          SelectionMode="Single"
-          SelectionUnit="CellOrRowHeader"
-          RowHeaderWidth="20"
-          HorizontalScrollBarVisibility="Auto"
-          AlternationCount="2"
-          RowBackground="#E8DACA"
-          AlternatingRowBackground="#DDB688"
-          GridLinesVisibility="None"
-          >
-
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="ISBN" Width="100" Binding="{Binding Isbn}"/>
-                <DataGridTextColumn Header="Title" Width="Auto" Binding="{Binding Title}" />
-                <DataGridTextColumn Header="Genre" Width="*" Binding="{Binding Genre}"/>
-                <DataGridCheckBoxColumn/>
-            </DataGrid.Columns>
-        </DataGrid>
-
-        <StackPanel Grid.Column="1" VerticalAlignment="Bottom"  Orientation="Horizontal">
-                    <Button  Content="Add" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="50" Height="30" FontSize="15" 
-                             Command="{Binding OpenAddDialogCommand}"
-                             CommandParameter="{x:Static services:DialogType.Author}"
-                             />
-                    <Button  Content="Remove" 
-                             Command="{Binding RemoveAuthorCommand}"
-                             Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"/>
-                    <Button  Content="Edit" Style="{StaticResource RoundedButtonStyle}" Margin="5,5,0,5" Width="70" Height="30" FontSize="15"
-                             Command="{Binding OpenEditAuthorDialogCommand}"
-                             CommandParameter="{x:Static services:DialogType.Author}"
-                             />
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  CanUserReorderColumns="False"
+                  CanUserResizeRows="False"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="True"
+                  HorizontalScrollBarVisibility="Auto"
+                  AlternationCount="2"
+                  RowBackground="#E8DACA"
+                  AlternatingRowBackground="#DDB688"
+                  GridLinesVisibility="None"
+                    >
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ISBN" Width="100" Binding="{Binding Isbn}"/>
+                    <DataGridTextColumn Header="Title" Width="Auto" Binding="{Binding Title}" />
+                    <DataGridTextColumn Header="Genre" Width="*" Binding="{Binding Genre}"/>
+                </DataGrid.Columns>
+            </DataGrid>
         </StackPanel>
-        </StackPanel>
-        </WrapPanel>
+       
     </Grid>
 </UserControl>

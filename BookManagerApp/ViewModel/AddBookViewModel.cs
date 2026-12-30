@@ -25,7 +25,6 @@ public partial class AddBookViewModel : ViewModelBase
     private readonly Book? _book;
     public Book FormBook { get; }
     private readonly Func<Book, Task<bool>> _saveBook;
-
     public decimal SalePrice
     {
         get => field;
@@ -38,7 +37,6 @@ public partial class AddBookViewModel : ViewModelBase
             }
         }
     }
-
     public decimal PurchasePrice
     {
         get => field;
@@ -78,7 +76,7 @@ public partial class AddBookViewModel : ViewModelBase
         SalePrice = savedSalePrice;
     }
 
-    protected override async Task? LoadDataAsync()
+    protected override async Task LoadDataAsync()
     {
         using var db = new BookManagerContext();
         var publishers = await db.Publishers
@@ -113,7 +111,6 @@ public partial class AddBookViewModel : ViewModelBase
         var authors = await db.Authors
                 .AsNoTracking()
                 .OrderBy(author => author.LastName)
-
                 .ToListAsync();
         Authors.Clear();
         foreach (var author in authors)
@@ -181,7 +178,6 @@ public partial class AddBookViewModel : ViewModelBase
 
         if (!Authors.Any(a => a.Id == author.Id))
             Authors.Add(author);
-
         UpdateAuthorList();
 
         var row = AuthorRows.FirstOrDefault(r => r.SelectedAuthor is null);
@@ -196,7 +192,6 @@ public partial class AddBookViewModel : ViewModelBase
     }
     private void UpdateAuthorList()
     {
-
         var selectedAuthorIds = AuthorRows
             .Where(a => a.SelectedAuthor is not null)
             .Select(a => a.SelectedAuthor!.Id)
@@ -239,10 +234,6 @@ public partial class AddBookViewModel : ViewModelBase
 
             while (row.AvailableAuthors.Count > authors.Count)
                 row.AvailableAuthors.RemoveAt(row.AvailableAuthors.Count - 1);
-
-
-
-
         }
     }
     public async Task<bool> AddGenreAsync(string name)
@@ -298,6 +289,7 @@ public partial class AddBookViewModel : ViewModelBase
     [RelayCommand]
     private async Task SaveAsync()
     {
+
         if (FormBook.PublicationYear is not null &&
           FormBook.PublicationYear is < 1000 or > 9999)
         {
@@ -322,8 +314,6 @@ public partial class AddBookViewModel : ViewModelBase
         }
         try
         {
-
-
             FormBook.GenreId = SelectedGenre!.Id;
             FormBook.PublisherId = SelectedPublisher!.Id;
             FormBook.Price = SalePrice;

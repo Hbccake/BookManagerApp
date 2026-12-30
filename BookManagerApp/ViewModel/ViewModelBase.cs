@@ -40,7 +40,7 @@ public partial class ViewModelBase : ObservableObject
         _hasLoaded = false;
         _loadTask = null;
     }
-    protected virtual Task? LoadDataAsync() => Task.CompletedTask;
+    protected virtual Task LoadDataAsync() => Task.CompletedTask;
 
     [RelayCommand]
     private void OpenAddDialog(DialogType type)

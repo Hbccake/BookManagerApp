@@ -5,11 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BookManagerApp.Views"
              xmlns:vm="clr-namespace:BookManagerApp.ViewModel"
-             
              xmlns:services="clr-namespace:BookManagerApp.Services"
-              d:DataContext="{d:DesignInstance Type= vm:BookViewModel,IsDesignTimeCreatable=True}"
              mc:Ignorable="d" 
-             
              d:DesignHeight="800" d:DesignWidth="1000" Background="#E8DACA">
 
     <UserControl.Resources>
@@ -20,34 +17,26 @@
         </Style>
         <Style x:Key="TextBlockStyle" TargetType="{x:Type TextBlock}">
             <Setter Property="FontSize" Value="15"/>
-           
             <Setter Property="Foreground" Value="#192734"/>
         </Style>
     </UserControl.Resources>
-
-
-
-
+    
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
+        
         <StackPanel Orientation="Vertical" VerticalAlignment="Stretch" >
-            <!--<StackPanel VerticalAlignment="Top">
-
-                <Label Content="Search book title" FontWeight="Bold" Margin="10,0"/>
-                <TextBox Margin="10,0,10,5" Height="20"/>
-            </StackPanel>-->
             <StackPanel Grid.Column="0" VerticalAlignment="Stretch">
                 <ListBox  BorderBrush="#452908"
                           Margin="10,10,0,0"
-                           Height="680"
+                          Height="680"
                           TextSearch.TextPath="Title"
-                         ItemsSource="{Binding Books}" 
-                         SelectedItem="{Binding SelectedBook}"
-                        ScrollViewer.CanContentScroll="True"
-                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                          ItemsSource="{Binding Books}" 
+                          SelectedItem="{Binding SelectedBook}"
+                          ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.VerticalScrollBarVisibility="Visible"
                          >
                     <ListBox.ItemTemplate>
                         <DataTemplate >
@@ -56,10 +45,13 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </StackPanel>
+            <TextBlock Margin="10,5">
+                <Run Text="Current amount of books:"/>
+                <Run Text="{Binding Books.Count, Mode=OneWay}"/>
+            </TextBlock>
         </StackPanel>
-
-        <WrapPanel  Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
-            <StackPanel DataContext="{Binding SelectedBook}" Grid.Column="1" Margin="20" Orientation="Vertical" VerticalAlignment="Stretch">
+        
+            <StackPanel DataContext="{Binding SelectedBook}" Grid.Column="1" Margin="20" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Label Content="ISBN" />
                 <TextBlock Text="{Binding Isbn}" Style="{StaticResource TextBlockStyle}"/>
                 <Label Content="Author"/>
@@ -68,12 +60,12 @@
                         <DataTemplate>
                             <TextBlock Style="{StaticResource TextBlockStyle}">
                                 <Run Text="{Binding FirstName}"/>
-                                
                                 <Run Text="{Binding LastName}"/>
                             </TextBlock>
                                    </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                
                 <Label Content="PublicationYear"/>
                 <TextBlock Text="{Binding PublicationYear}" Style="{StaticResource TextBlockStyle}"/>
                 <Label Content="Language"/>
@@ -86,28 +78,24 @@
                 <TextBlock Text="{Binding PurchasePrice}" Style="{StaticResource TextBlockStyle}"/>
                 <Label Content="SalePrice"/>
                 <TextBlock Text="{Binding Price}" Style="{StaticResource TextBlockStyle}"/>
-                
-            </StackPanel>
+        </StackPanel>
                 <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="20" Orientation="Horizontal" DataContext="{Binding}">
                     <Button  Content="Add" Style="{StaticResource RoundedButtonStyle}" 
                              Margin="5,5,0,5" Width="50" Height="30" FontSize="15"
                              Command="{Binding OpenAddBookCommand}"
-                             
                              />
-                    <Button  Content="Remove" 
+            <Button  Content="Remove" 
                              Style="{StaticResource RoundedButtonStyle}"
                              Margin="5,5,0,5" Width="70" Height="30" FontSize="15"
                              Command="{Binding RemoveBookCommand}"
-                             
                              />
-                    
-                    <Button  Content="Edit" 
+            <Button  Content="Edit" 
                              Style="{StaticResource RoundedButtonStyle}"
                              Margin="5,5,0,5" Width="70" Height="30" FontSize="15"
                              Command="{Binding OpenEditBookCommand}"
                             />
                 </StackPanel>
-        </WrapPanel>
+        
 
     </Grid>
 </UserControl>

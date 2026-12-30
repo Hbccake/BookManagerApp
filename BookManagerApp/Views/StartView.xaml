@@ -11,15 +11,14 @@
         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="center">
             
         <TextBlock Text="Welcome to the Book manager" 
-            FontSize="45"
+                   FontSize="45"
                    FontFamily="Castellar"
-                   
                    />
             
             <TextBlock Text="Choose a tab to continue"
                        Margin="10"
                        HorizontalAlignment="Center"
-                        FontSize="15"
+                       FontSize="15"
         FontFamily="Castellar"
                        />
         </StackPanel>

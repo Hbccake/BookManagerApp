@@ -17,7 +17,6 @@ public class DialogService : IDialogService
             DialogType.Author => new AuthorFormDialog(mode),
             DialogType.Genre => new GenreDialog(mode),
             DialogType.Publisher => new PublisherDialog(mode),
-
             _ => throw new NotImplementedException()
         };
 

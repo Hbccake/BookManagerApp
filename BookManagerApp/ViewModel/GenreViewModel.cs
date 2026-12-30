@@ -15,7 +15,6 @@ public partial class GenreViewModel : ViewModelBase
 
     }
 
-
     private bool _isLoadingGenres;
 
     public ObservableCollection<Book> Books { get; } = new ObservableCollection<Book>();
@@ -75,17 +74,12 @@ public partial class GenreViewModel : ViewModelBase
             return;
         }
 
-
         if (SelectedGenre?.Id != genre.Id) return;
         foreach (var book in books)
         {
             Books.Add(book);
         }
 
-
-
-
     }
-
 
 }

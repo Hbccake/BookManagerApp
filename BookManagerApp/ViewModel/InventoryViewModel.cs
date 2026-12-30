@@ -62,9 +62,7 @@ public partial class InventoryViewModel : ViewModelBase
         {
             DestinationShop = null;
         }
-
     }
-
 
     protected override async Task LoadDataAsync()
     {
@@ -120,7 +118,7 @@ public partial class InventoryViewModel : ViewModelBase
             .ThenBy(item => item.Title)
             .ToListAsync();
 
-        if (SelectedShop.Id != selectedShop.Id) return;
+        if (SelectedShop?.Id != selectedShop.Id) return;
 
         Inventories.Clear();
         foreach (var item in inventory)

@@ -12,9 +12,6 @@ public partial class AuthorRowViewModel : ObservableObject
     [ObservableProperty]
     private Author? selectedAuthor;
 
-
-
-
     public AuthorRowViewModel(Action onSelectedAuthorChanged)
     {
         _onSelectedAuthorChanged = onSelectedAuthorChanged;
